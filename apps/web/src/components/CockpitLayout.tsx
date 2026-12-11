@@ -25,11 +25,12 @@ import SynergyHeatmapViewer from './SynergyHeatmapViewer';
 import PatientVcfUploader from './PatientVcfUploader';
 import PatientReportIngestion from './PatientReportIngestion';
 import MultiscalePDEViewer from './MultiscalePDEViewer';
+import NoorGenXHubTab from './NoorGenXHubTab';
 
 import NoorGenXLogo from './brand/NoorGenXLogo';
 
 export default function CockpitLayout() {
-  const [activeTab, setActiveTab] = useState<'simulator' | 'umap' | 'dock' | 'paper' | 'synergy' | 'vcf' | 'pde'>('simulator');
+  const [activeTab, setActiveTab] = useState<'simulator' | 'umap' | 'dock' | 'paper' | 'synergy' | 'vcf' | 'pde' | 'biohub'>('simulator');
   const [activeNav, setActiveNav] = useState<string>('virtual_lab');
   const [simData, setSimData] = useState<any>(null);
   const [twinConfig, setTwinConfig] = useState<any>(null);
@@ -56,6 +57,8 @@ export default function CockpitLayout() {
         return { label: 'v1.0 Patient Twin Pipeline', color: 'bg-purple-500/20 text-purple-300 border-purple-500/40' };
       case 'dock':
         return { label: 'v1.0 AI Docking Arena', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40' };
+      case 'biohub':
+        return { label: 'Live L4 GPU • BeatAML LoRA', color: 'bg-violet-500/20 text-violet-300 border-violet-500/40' };
       default:
         return { label: 'v1.0 Enterprise Suite', color: 'bg-noorEmerald/20 text-noorEmerald border-noorEmerald/40' };
     }
@@ -235,10 +238,39 @@ export default function CockpitLayout() {
             >
               Technical White Paper
             </button>
+            <button
+              onClick={() => { setActiveTab('biohub'); setActiveNav('virtual_lab'); }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold neu-button ${
+                activeTab === 'biohub' ? 'text-violet-300 border-violet-400 bg-slate-800/80' : 'text-slate-400 border-convexBorder'
+              }`}
+            >
+              🛰️ Bio-Hub &amp; CellGemma
+            </button>
           </div>
 
           {/* Active Tab View */}
-          {activeNav === 'white_paper' || activeTab === 'paper' ? (
+          {activeTab === 'biohub' ? (
+            <NoorGenXHubTab
+              config={{
+                appTitle: 'CellNoor Stem Cell & AML Escape (stemcells.noorgenx.com)',
+                defaultGene: 'MEN1',
+                defaultCondition: 'acute myeloid leukemia',
+                defaultDrug: 'gilteritinib',
+                defaultAdapter: 'beataml',
+                diseaseContext: 'Human Leukemic Stem Cell (KMT2A / MEN1 / FLT3-ITD Differentiation Block)',
+                baselineSentence: 'MEN1 KMT2A HOXA9 MEIS1 FLT3 MYC BCL2 CD34 PROM1 MCL1 BIRC5',
+                targetUp: ['CD11B', 'CD14', 'CEBPA', 'CDKN1A', 'GPNMB'],
+                targetDown: ['HOXA9', 'MEIS1', 'MYC', 'FLT3', 'BCL2'],
+                candidates: [
+                  { name: 'Revumenib (Menin Inhibitor)', concentration: '1uM' },
+                  { name: 'Gilteritinib', smiles: 'CCC1=C(N=C(C(=N1)C(=O)N)NC2=CC(=C(C=C2)N3CCC(CC3)N4CCN(CC4)C)OC)NC5CCOCC5', concentration: '1uM' },
+                  { name: 'Venetoclax', smiles: 'CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])C', concentration: '1uM' },
+                  { name: 'Azacitidine', smiles: 'NC1=NC(=O)N(C=N1)C2OC(CO)C(O)C2O', concentration: '5uM' },
+                  { name: 'Doxorubicin (Cardiotox Control)', smiles: 'CC1C(C(CC(O1)OC2CC(CC3=C2C(=C4C(=C3O)C(=O)C5=C(C4=O)C=CC=C5OC)O)(C(=O)CO)O)N)O', concentration: '1uM' },
+                ],
+              }}
+            />
+          ) : activeNav === 'white_paper' || activeTab === 'paper' ? (
             <WhitePaperStudy />
           ) : activeTab === 'synergy' ? (
             <SynergyHeatmapViewer />
