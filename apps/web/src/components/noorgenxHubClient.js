@@ -87,12 +87,19 @@ export function createNoorGenXHubClient(options = {}) {
     },
     cellgemma: {
       status: () => request("/api/v1/cellgemma/status"),
+      decoders: () => request("/api/v1/cellgemma/decoders"),
       perturb: (payload) =>
-        request("/api/v1/cellgemma/perturb", { method: "POST", body: JSON.stringify(payload) }, 95000),
+        request("/api/v1/cellgemma/perturb", { method: "POST", body: JSON.stringify(payload) }, 210000),
       counterScreen: (payload) =>
-        request("/api/v1/cellgemma/counter-screen", { method: "POST", body: JSON.stringify(payload) }, 95000),
+        request(
+          "/api/v1/cellgemma/counter-screen",
+          { method: "POST", body: JSON.stringify({ max_new_tokens: 96, ...payload }) },
+          210000
+        ),
       sequentialCombo: (payload) =>
-        request("/api/v1/cellgemma/sequential-combo", { method: "POST", body: JSON.stringify(payload) }, 95000),
+        request("/api/v1/cellgemma/sequential-combo", { method: "POST", body: JSON.stringify(payload) }, 210000),
+      concordance: (payload) =>
+        request("/api/v1/cellgemma/concordance", { method: "POST", body: JSON.stringify(payload) }, 210000),
     },
     async getTarget360(gene, condition = "cancer", drug = "") {
       const tasks = [
