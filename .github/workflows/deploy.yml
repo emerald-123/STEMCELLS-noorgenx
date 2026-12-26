@@ -34,6 +34,9 @@ jobs:
           npm ci
 
       - name: Build Next.js Web App
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_API_URL: https://cellnoor-api-1082846403596.us-central1.run.app
         run: |
           cd apps/web
           npm run build
