@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CreditCard, DollarSign, ShieldCheck, X, Check, Lock, Sparkles } from 'lucide-react';
+import { CreditCard, DollarSign, ShieldCheck, X, Check, Lock } from 'lucide-react';
 import { API_BASE_URL } from '../lib/apiConfig';
 import NoorGenXLogo from './brand/NoorGenXLogo';
 
@@ -25,11 +25,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onSuccessPayment,
 }) => {
   const [loadingGateway, setLoadingGateway] = useState<'stripe' | 'paypal' | null>(null);
+  const [error, setError] = useState('');
 
   if (!isOpen) return null;
 
   const handleStripeCheckout = async () => {
     setLoadingGateway('stripe');
+    setError('');
     try {
       const res = await fetch(`${API_BASE_URL}/api/v1/billing/stripe/create-checkout`, {
         method: 'POST',
@@ -45,14 +47,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       const data = await res.json();
       if (data.checkout_url) {
         window.location.href = data.checkout_url;
-      } else if (onSuccessPayment) {
-        onSuccessPayment();
-        onClose();
+      } else {
+        setError(data.detail || 'Payment could not be started.');
       }
     } catch (err) {
       console.warn('Stripe endpoint notice:', err);
-      // Fallback redirect URL for dev mode
-      window.location.href = `/?unlocked=${paperId}&format=${format}&session_id=mock_stripe_${Date.now()}`;
+      setError('Payment could not be started. Please try again later.');
     } finally {
       setLoadingGateway(null);
     }
@@ -60,6 +60,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handlePayPalCheckout = async () => {
     setLoadingGateway('paypal');
+    setError('');
     try {
       const res = await fetch(`${API_BASE_URL}/api/v1/billing/paypal/create-order`, {
         method: 'POST',
@@ -76,14 +77,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       const approveUrl = data.checkout_url || data.links?.find((l: any) => l.rel === 'approve')?.href;
       if (approveUrl) {
         window.location.href = approveUrl;
-      } else if (onSuccessPayment) {
-        onSuccessPayment();
-        onClose();
+      } else {
+        setError(data.detail || 'Payment could not be started.');
       }
     } catch (err) {
       console.warn('PayPal endpoint notice:', err);
-      // Fallback redirect URL for dev mode
-      window.location.href = `/?unlocked=${paperId}&format=${format}&paypal_order=mock_paypal_${Date.now()}`;
+      setError('Payment could not be started. Please try again later.');
     } finally {
       setLoadingGateway(null);
     }
@@ -133,17 +132,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {/* Payment Buttons */}
         <div className="space-y-3 font-mono">
-          <button
-            type="button"
-            onClick={() => {
-              if (onSuccessPayment) onSuccessPayment();
-              onClose();
-            }}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/40 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-md"
-          >
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>⚡ Admin Bypass: Instant $0 Unlock</span>
-          </button>
+          {error && (
+            <div className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 p-2.5 rounded-lg font-mono">{error}</div>
+          )}
 
           <button
             onClick={handleStripeCheckout}

@@ -5,8 +5,15 @@ import stripe
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
+from apps.api.constants.dossiers import get_dossier_data
+from apps.api.entitlements import PAID_TTL_SECONDS, issue_token
 
 router = APIRouter(prefix="/api/v1/billing", tags=["Billing"])
+
+
+def _mock_checkout_allowed() -> bool:
+    """Mock checkout is for local development only; it must never be on in production."""
+    return os.getenv("ALLOW_MOCK_CHECKOUT", "").lower() == "true"
 
 stripe.api_key = os.getenv("STRIPE_SECRET_KEY", "")
 
@@ -56,7 +63,9 @@ async def create_stripe_checkout(req: CheckoutRequest):
         except Exception as e:
             raise HTTPException(status_code=400, detail=str(e))
     else:
-        # Mock Stripe Checkout URL for development and instant verification
+        if not _mock_checkout_allowed():
+            raise HTTPException(status_code=503, detail="Card payments are not configured on this service.")
+        # Mock Stripe Checkout URL, local development only
         mock_id = f"cs_test_mock_{int(time.time())}"
         redirect_url = f"{app_base}/?session_id={mock_id}&unlocked={req.paper_id}&format={req.format}"
         return {"checkout_url": redirect_url, "gateway": "stripe_mock", "order_id": mock_id}
@@ -120,7 +129,9 @@ async def create_paypal_order(req: CheckoutRequest):
         except Exception as e:
             raise HTTPException(status_code=400, detail=str(e))
     else:
-        # Mock PayPal Order for development and instant verification
+        if not _mock_checkout_allowed():
+            raise HTTPException(status_code=503, detail="PayPal payments are not configured on this service.")
+        # Mock PayPal order, local development only
         mock_id = f"PAYID_MOCK_{int(time.time())}"
         redirect_url = f"{app_base}/?unlocked={req.paper_id}&format={req.format}&paypal_order={mock_id}"
         return {
@@ -130,14 +141,67 @@ async def create_paypal_order(req: CheckoutRequest):
             "links": [{"rel": "approve", "href": redirect_url}]
         }
 
+class VerifyRequest(BaseModel):
+    gateway: str  # "stripe" or "paypal"
+    reference: str  # Stripe Checkout session id, or PayPal order id
+    paper_id: str
+
+
 @router.post("/verify-entitlement")
-async def verify_entitlement(payload: Dict[str, Any]):
-    paper_id = payload.get("paper_id", "")
-    lead_email = payload.get("lead_email", "")
-    return {
-        "status": "COMPLETED",
-        "unlocked": paper_id,
-        "lead_email": lead_email,
-        "operating_entity": "Horizon Commerce LLC (UEI: NY9AHGK2BBZ7)",
-        "verified_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    }
+def verify_entitlement(req: VerifyRequest):
+    """Confirm a payment with the gateway itself, then issue an entitlement token.
+
+    Nothing the browser sends is trusted except the payment reference; the
+    amount, status and paper are all read back from Stripe / PayPal.
+    """
+    data = get_dossier_data(req.paper_id)
+    canonical = data["id"]
+    paper_ids = {canonical, req.paper_id.lower().strip()}
+    reference = req.reference.strip()
+
+    if reference.startswith(("cs_test_mock_", "PAYID_MOCK_")):
+        if not _mock_checkout_allowed():
+            raise HTTPException(status_code=403, detail="Mock payments are not accepted by this service.")
+        return {"token": issue_token("mock", paper_ids, "paid", PAID_TTL_SECONDS), "kind": "paid"}
+
+    if req.gateway == "stripe":
+        if not (stripe.api_key and stripe.api_key.startswith("sk_")):
+            raise HTTPException(status_code=503, detail="Card payments are not configured on this service.")
+        try:
+            session = stripe.checkout.Session.retrieve(reference)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Payment could not be verified.")
+        meta = session.get("metadata") or {}
+        if session.get("payment_status") != "paid" or get_dossier_data(meta.get("paper_id", ""))["id"] != canonical or meta.get("paper_id") is None:
+            raise HTTPException(status_code=402, detail="No completed payment found for this dossier.")
+        subject = (session.get("customer_details") or {}).get("email") or session.get("customer_email") or reference
+        return {"token": issue_token(str(subject), paper_ids, "paid", PAID_TTL_SECONDS), "kind": "paid"}
+
+    if req.gateway == "paypal":
+        client_id = os.getenv("PAYPAL_CLIENT_ID")
+        client_secret = os.getenv("PAYPAL_CLIENT_SECRET")
+        base_url = os.getenv("PAYPAL_API_BASE", "https://api-m.sandbox.paypal.com")
+        if not (client_id and client_secret):
+            raise HTTPException(status_code=503, detail="PayPal payments are not configured on this service.")
+        try:
+            with httpx.Client(timeout=20) as client:
+                auth_res = client.post(f"{base_url}/v1/oauth2/token", data={"grant_type": "client_credentials"}, auth=(client_id, client_secret))
+                auth_res.raise_for_status()
+                headers = {"Authorization": f"Bearer {auth_res.json()['access_token']}", "Content-Type": "application/json"}
+                order = client.get(f"{base_url}/v2/checkout/orders/{reference}", headers=headers)
+                order.raise_for_status()
+                order = order.json()
+                if order.get("status") == "APPROVED":
+                    cap = client.post(f"{base_url}/v2/checkout/orders/{reference}/capture", headers=headers)
+                    cap.raise_for_status()
+                    order = cap.json()
+        except Exception:
+            raise HTTPException(status_code=400, detail="Payment could not be verified.")
+        unit = (order.get("purchase_units") or [{}])[0]
+        ref_ok = get_dossier_data(unit.get("reference_id", ""))["id"] == canonical and unit.get("reference_id") is not None
+        if order.get("status") != "COMPLETED" or not ref_ok:
+            raise HTTPException(status_code=402, detail="No completed payment found for this dossier.")
+        subject = (order.get("payer") or {}).get("email_address") or reference
+        return {"token": issue_token(str(subject), paper_ids, "paid", PAID_TTL_SECONDS), "kind": "paid"}
+
+    raise HTTPException(status_code=400, detail="Unknown payment gateway.")

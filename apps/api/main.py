@@ -1,11 +1,11 @@
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 from packages.schemas import (
     SimulationRequest,
@@ -33,6 +33,9 @@ from packages.model_registry import ModelRegistryGateway
 from packages.core_sdk import CoreSDKClient
 from workflows.aml_menin import AMLMeninWorkflowPipeline
 from apps.api.routers.billing import router as billing_router
+from apps.api.routers.entitlement import router as entitlement_router
+from apps.api.entitlements import require_entitlement
+from apps.api.constants.dossiers import get_dossier_data
 from apps.api.routers.export import router as export_router
 from apps.api.routers.patient_diagnostic import router as patient_diagnostic_router
 
@@ -65,6 +68,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
 app.include_router(billing_router)
+app.include_router(entitlement_router)
 app.include_router(export_router)
 app.include_router(patient_diagnostic_router)
 
@@ -185,11 +189,13 @@ def evaluate_teratoma_risk(payload: Dict[str, Any]):
 
 @app.get("/api/v1/dossier/pdf")
 @app.post("/api/v1/dossier/pdf")
-def generate_pdf_dossier(payload: Dict[str, Any] = None, scope: str = "full"):
+def generate_pdf_dossier(payload: Dict[str, Any] = None, scope: str = "full", authorization: Optional[str] = Header(None)):
     if payload is None:
         payload = {}
 
     paper_id = payload.get("paper_id") or payload.get("pde_tissue_name") or "bone_marrow_aml"
+    _dossier = get_dossier_data(paper_id)
+    require_entitlement(authorization, {_dossier["id"], str(paper_id).lower().strip()})
     sample_id = payload.get("sample_id")
     fim_min_eig = payload.get("fim_min_eigenvalue")
     fim_alert = payload.get("fim_unconstrained_alert", False)

@@ -1,5 +1,6 @@
 # apps/api/routers/export.py
-from fastapi import APIRouter, Query, HTTPException, Response
+from fastapi import APIRouter, Query, HTTPException, Response, Header
+from apps.api.entitlements import require_entitlement
 from typing import Optional
 from datetime import datetime
 from apps.api.constants.dossiers import get_dossier_data
@@ -14,13 +15,17 @@ pdf_generator = DynamicPDFDossierGenerator()
 async def export_dossier(
     paper_id: str = Query("bone_marrow_aml", description="Lineage ID, e.g., hematology, ophthalmic, cardiac, neuro, endocrine, corneal_limbal, spinal_cord, musculoskeletal, pulmonary"),
     format: str = Query("pdf", pattern="^(pdf|docx|txt)$"),
-    scope: str = Query("full", pattern="^(summary|full)$")
+    scope: str = Query("full", pattern="^(summary|full)$"),
+    authorization: Optional[str] = Header(None),
 ):
     normalized_id = paper_id.lower().strip()
     data = get_dossier_data(normalized_id)
     
     if not data:
         raise HTTPException(status_code=404, detail=f"Lineage dossier '{paper_id}' not found.")
+
+    # Server-side paywall: a signed entitlement covering this dossier is required.
+    require_entitlement(authorization, {data["id"], normalized_id})
 
     doc_prefix = "Technical_Dossier" if scope == "full" else "Executive_Brief"
     filename = f"CellNoor_{doc_prefix}_{normalized_id.upper()}.{format}"

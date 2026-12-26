@@ -28,6 +28,7 @@ import {
 import { WHITE_PAPERS, WhitePaperData } from '../constants/whitePapers';
 import { LeadProfile, recordDossierDownload } from '../lib/firebaseDossier';
 import { API_BASE_URL } from '../lib/apiConfig';
+import { adminSignIn, authHeaders, clearToken, getClaims, redeemPayment } from '../lib/entitlement';
 import LeadCaptureModal from './LeadCaptureModal';
 import CheckoutModal from './CheckoutModal';
 import NoorGenXLogo from './brand/NoorGenXLogo';
@@ -145,10 +146,11 @@ export default function WhitePaperView({ activeLineage, onSelectLineage }: White
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/dossier/export?paper_id=${paper.id}&format=pdf&scope=${scopeVal}`, {
         method: 'GET',
+        headers: authHeaders(),
       });
 
       if (!response.ok) {
-        throw new Error('PDF Generation API request failed');
+        throw new Error(await downloadError(response));
       }
 
       const blob = await response.blob();
@@ -162,8 +164,7 @@ export default function WhitePaperView({ activeLineage, onSelectLineage }: White
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.warn('Backend API fallback triggered for PDF download:', err);
-      streamTxt();
+      setCheckoutNotification(err instanceof Error ? err.message : 'Download failed.');
     } finally {
       setIsExporting(false);
     }
@@ -175,10 +176,11 @@ export default function WhitePaperView({ activeLineage, onSelectLineage }: White
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/dossier/export?paper_id=${paper.id}&format=docx&scope=${scopeVal}`, {
         method: 'GET',
+        headers: authHeaders(),
       });
 
       if (!response.ok) {
-        throw new Error('DOCX Generation API request failed');
+        throw new Error(await downloadError(response));
       }
 
       const blob = await response.blob();
@@ -192,85 +194,43 @@ export default function WhitePaperView({ activeLineage, onSelectLineage }: White
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.warn('Backend API fallback triggered for DOCX download:', err);
-      streamTxt();
+      setCheckoutNotification(err instanceof Error ? err.message : 'Download failed.');
     } finally {
       setIsExporting(false);
     }
   };
 
-  const streamTxt = () => {
-    const txtContent = `
-================================================================================
-[ NOORGENX™ PLATFORM SUITE - OFFICIAL AUDITED CLINICAL DOSSIER ]
-Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)
-================================================================================
+  const downloadError = async (response: Response) => {
+    if (response.status === 401 || response.status === 403) {
+      clearToken();
+      setUnlockedPapers([]);
+      return 'Your access to this dossier could not be verified. Please unlock it again.';
+    }
+    return 'The dossier service is unavailable right now. Please try again shortly.';
+  };
 
-1. EXECUTIVE SUMMARY & ROI
-Indication: ${paper.indication}
-Market Size: ${paper.marketSize}
-Estimated Value / ROI: ${paper.estimatedRoi}
-
-Summary:
-${paper.executiveSummary}
-
-Commercial Impact:
-${paper.commercialImpact.map((c) => `- ${c}`).join('\n')}
-
-2. CLINICAL PROBLEM & CELL DYNAMICS
-Title: ${paper.clinicalProblem.title}
-Description:
-${paper.clinicalProblem.description}
-
-Key Mechanisms:
-${paper.clinicalProblem.keyMechanisms.map((m) => `- ${m}`).join('\n')}
-
-Cell State Dynamics:
-${paper.clinicalProblem.cellStateDynamics.map((d) => `- ${d}`).join('\n')}
-
-3. MATHEMATICAL ENGINE & PDE DIAGNOSTICS
-System Equation: ${paper.mathematicalEngine.systemEquation}
-FIM Min Eigenvalue (λ_min): ${paper.mathematicalEngine.fimEigenvalue} [Status: ${paper.mathematicalEngine.identifiabilityStatus}]
-PDE Parameters:
-- Diffusion D_m: ${paper.mathematicalEngine.pdeParameters.diffusionD_m}
-- Chemotactic Drift: ${paper.mathematicalEngine.pdeParameters.chemotacticDrift}
-- Continuum Stress: ${paper.mathematicalEngine.pdeParameters.tissueStress}
-
-4. BENCHMARK AUDIT METRICS
-${paper.benchmarkMetrics
-  .map(
-    (b) =>
-      `- ${b.name}: CellNoor=${b.cellNoorScore} | Baseline=${b.standardBaseline} | Superiority=${b.netSuperiority}`
-  )
-  .join('\n')}
-
-5. REGULATORY AUDIT & SAFETY GATE
-Sample Accession: ${paper.regulatoryAudit.sampleId}
-FDA CBER Teratoma Hazard (S_teratoma): ${paper.regulatoryAudit.teratomaScore} [${paper.regulatoryAudit.teratomaStatus}]
-Karyotype Instability: ${paper.regulatoryAudit.karyotypeScore}
-DVR Selectivity: ${paper.regulatoryAudit.dvrSelectivity} [${paper.regulatoryAudit.normalSelectivityStatus}]
-
-6. MULTI-OMICS EVIDENCE GRAPH
-Supporting Evidence:
-${paper.evidenceGraph.supporting.map((s) => `- ${s}`).join('\n')}
-Contradicting Evidence:
-${paper.evidenceGraph.contradicting.map((c) => `- ${c}`).join('\n')}
-Weakest Link: ${paper.evidenceGraph.weakestLink}
-
-================================================================================
-Generated via CellNoor Platform Suite | Horizon Commerce LLC
-================================================================================
-    `.trim();
-
-    const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `CellNoor_Executive_Dossier_${paper.id.toUpperCase()}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
+  const streamTxt = async () => {
+    setIsExporting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/dossier/export?paper_id=${paper.id}&format=txt&scope=full`, {
+        method: 'GET',
+        headers: authHeaders(),
+      });
+      if (!response.ok) throw new Error(await downloadError(response));
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CellNoor_Executive_Dossier_${paper.id.toUpperCase()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setCheckoutNotification(err instanceof Error ? err.message : 'Download failed.');
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const executeDownloadStream = (format: 'pdf' | 'docx' | 'txt') => {
@@ -279,95 +239,57 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
     else if (format === 'txt') streamTxt();
   };
 
-  const ALL_PAPER_IDS = [
-    'bone_marrow_aml',
-    'corneal_limbal',
-    'skin_epidermis',
-    'cardiac_patch',
-    'pancreatic_islet',
-    'putamen_dopaminergic',
-    'cochlear_hair_cell',
-    'articular_cartilage',
-    'alveolar_at2',
-    'musculoskeletal',
-    'pulmonary',
-    'spinal_cord',
-    'hematology',
-    'ophthalmic',
-    'integumentary',
-    'cardiovascular',
-    'endocrine',
-    'neuro',
-    'auditory',
-  ];
-
-  const handleAdminQuickUnlock = () => {
-    const adminLead: LeadProfile = {
-      email: 'amjad@noorgenx.com',
-      fullName: 'Amjad Sohail (Admin & Ecosystem Owner)',
-      institutionOrCompany: 'NoorGenX Ecosystem / Horizon Commerce LLC',
-      jobRole: 'Other',
-    };
-    setCachedLead(adminLead);
-    setUnlockedPapers(ALL_PAPER_IDS);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('cellnoor_lead_profile', JSON.stringify(adminLead));
-      localStorage.setItem('cellnoor_unlocked_papers', JSON.stringify(ALL_PAPER_IDS));
+  const syncEntitlement = () => {
+    const claims = getClaims();
+    if (!claims) {
+      setUnlockedPapers([]);
+      return claims;
     }
-    setCheckoutNotification('⚡ Admin Entitlement Activated! All 9 Enterprise Clinical Dossiers fully unlocked.');
+    setUnlockedPapers(claims.papers.includes('*') ? Object.keys(WHITE_PAPERS) : claims.papers);
+    return claims;
   };
 
-  // Check localStorage and URL query params on mount
+  const handleAdminSignIn = async () => {
+    try {
+      await adminSignIn();
+      syncEntitlement();
+      setCheckoutNotification('Administrator sign-in verified by the server. All dossiers are unlocked for this session.');
+    } catch (err) {
+      setCheckoutNotification(err instanceof Error ? err.message : 'Administrator sign-in failed.');
+    }
+  };
+
+  // On mount: restore the lead profile, restore any server-issued entitlement,
+  // and redeem a Stripe/PayPal return. Nothing in the URL grants access: the
+  // payment reference is sent to the server, which checks it with the gateway.
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // 1. Load lead profile
-      const storedLead = localStorage.getItem('cellnoor_lead_profile');
-      let leadObj: LeadProfile | null = null;
-      if (storedLead) {
-        try {
-          leadObj = JSON.parse(storedLead);
-          setCachedLead(leadObj);
-        } catch (e) {
-          console.warn('Failed to parse cached lead profile');
-        }
+    if (typeof window === 'undefined') return;
+    const storedLead = localStorage.getItem('cellnoor_lead_profile');
+    if (storedLead) {
+      try {
+        setCachedLead(JSON.parse(storedLead));
+      } catch (e) {
+        console.warn('Failed to parse cached lead profile');
       }
+    }
+    syncEntitlement();
 
-      const isAdmin = leadObj?.email?.toLowerCase() === 'amjad@noorgenx.com' || leadObj?.email?.toLowerCase().endsWith('@noorgenx.com');
-
-      // 2. Load unlocked papers
-      const storedUnlocked = localStorage.getItem('cellnoor_unlocked_papers');
-      let unlockedList: string[] = [];
-      if (storedUnlocked) {
-        try {
-          unlockedList = JSON.parse(storedUnlocked);
-        } catch (e) {
-          console.warn('Failed to parse unlocked papers');
-        }
-      }
-
-      if (isAdmin) {
-        unlockedList = ALL_PAPER_IDS;
-        localStorage.setItem('cellnoor_unlocked_papers', JSON.stringify(ALL_PAPER_IDS));
-      }
-
-      setUnlockedPapers(unlockedList);
-
-      // 3. Handle URL Checkout Callback (Stripe / PayPal return)
-      const params = new URLSearchParams(window.location.search);
-      const unlockedParam = params.get('unlocked');
-      const formatParam = (params.get('format') as 'pdf' | 'docx' | 'txt') || 'pdf';
-      const sessionId = params.get('session_id') || params.get('paypal_order');
-
-      if (unlockedParam) {
-        if (!unlockedList.includes(unlockedParam)) {
-          unlockedList.push(unlockedParam);
-          localStorage.setItem('cellnoor_unlocked_papers', JSON.stringify(unlockedList));
-          setUnlockedPapers([...unlockedList]);
-        }
-        setSelectedId(unlockedParam);
-        setCheckoutNotification(`Entitlement verified! Single Clinical Dossier Unlocked ($495.00). Ref: ${sessionId || 'APPROVED'}`);
-        executeDownloadStream(formatParam);
-      }
+    const params = new URLSearchParams(window.location.search);
+    const paperParam = params.get('unlocked');
+    const formatParam = (params.get('format') as 'pdf' | 'docx' | 'txt') || 'pdf';
+    const stripeSession = params.get('session_id');
+    const paypalOrder = params.get('token');
+    const reference = stripeSession || paypalOrder;
+    if (paperParam && reference) {
+      window.history.replaceState({}, '', window.location.pathname);
+      setSelectedId(paperParam);
+      redeemPayment(stripeSession ? 'stripe' : 'paypal', reference, paperParam)
+        .then(() => {
+          syncEntitlement();
+          setCheckoutNotification('Payment verified by the server. Your dossier is unlocked.');
+          executeDownloadStream(formatParam);
+        })
+        .catch((err) => setCheckoutNotification(err instanceof Error ? err.message : 'Payment could not be verified.'));
     }
   }, []);
 
@@ -388,21 +310,6 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
       }
     }
 
-    const isAdmin = lead?.email?.toLowerCase() === 'amjad@noorgenx.com' || lead?.email?.toLowerCase().endsWith('@noorgenx.com');
-
-    if (isAdmin && lead) {
-      if (!unlockedPapers.includes(paper.id)) {
-        const updated = Array.from(new Set([...unlockedPapers, ...ALL_PAPER_IDS]));
-        setUnlockedPapers(updated);
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('cellnoor_unlocked_papers', JSON.stringify(updated));
-        }
-      }
-      await recordDossierDownload(lead, paper.id, paper.title, format);
-      executeDownloadStream(format);
-      return;
-    }
-
     if (!lead) {
       setIsLeadModalOpen(true);
       return;
@@ -410,7 +317,7 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
 
     // 2. Check if paper is already unlocked in entitlements
     const isUnlocked = unlockedPapers.includes(paper.id);
-    if (isUnlocked) {
+    if (isUnlocked && getClaims()) {
       await recordDossierDownload(lead, paper.id, paper.title, format);
       executeDownloadStream(format);
     } else {
@@ -423,18 +330,6 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
     if (typeof window !== 'undefined') {
       localStorage.removeItem('cellnoor_lead_profile');
       setCachedLead(null);
-    }
-  };
-
-  const handleSuccessfulPayment = () => {
-    const updated = [...unlockedPapers, paper.id];
-    setUnlockedPapers(updated);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('cellnoor_unlocked_papers', JSON.stringify(updated));
-    }
-    if (cachedLead && pendingFormat) {
-      recordDossierDownload(cachedLead, paper.id, paper.title, pendingFormat);
-      executeDownloadStream(pendingFormat);
     }
   };
 
@@ -470,8 +365,12 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
           onSuccessDownload={(lead) => {
             setCachedLead(lead);
             setIsLeadModalOpen(false);
-            // After lead capture, open checkout modal for monetization
-            setIsCheckoutModalOpen(true);
+            if (getClaims() && unlockedPapers.includes(paper.id) && pendingFormat) {
+              executeDownloadStream(pendingFormat);
+            } else {
+              // Not entitled yet: payment is required (verified server-side)
+              setIsCheckoutModalOpen(true);
+            }
           }}
         />
       )}
@@ -488,7 +387,6 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
           paperTitle={paper.title}
           leadEmail={cachedLead.email}
           format={pendingFormat}
-          onSuccessPayment={handleSuccessfulPayment}
         />
       )}
 
@@ -505,18 +403,18 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
           {/* Lead Authentication & Payment Entitlement Badge */}
           {cachedLead ? (
             <div className={`flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded-lg border ${
-              cachedLead.email.toLowerCase() === 'amjad@noorgenx.com' || cachedLead.email.toLowerCase().endsWith('@noorgenx.com')
+              getClaims()?.kind === 'admin'
                 ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
                 : 'bg-noorEmerald/10 text-noorEmerald border-noorEmerald/30'
             }`}>
-              {cachedLead.email.toLowerCase() === 'amjad@noorgenx.com' || cachedLead.email.toLowerCase().endsWith('@noorgenx.com') ? (
+              {getClaims()?.kind === 'admin' ? (
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               ) : (
                 <UserCheck className="w-3.5 h-3.5 text-noorEmerald" />
               )}
               <span>
                 Verified: <strong>{cachedLead.email}</strong>{' '}
-                {cachedLead.email.toLowerCase() === 'amjad@noorgenx.com' || cachedLead.email.toLowerCase().endsWith('@noorgenx.com')
+                {getClaims()?.kind === 'admin'
                   ? '(👑 ALL 9 DOSSIERS UNLOCKED)'
                   : `(${cachedLead.jobRole})`}
               </span>
@@ -535,11 +433,11 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC
                 Stripe & PayPal Gate Active ($495 / dossier)
               </span>
               <button
-                onClick={handleAdminQuickUnlock}
+                onClick={handleAdminSignIn}
                 className="text-xs font-mono font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-all cursor-pointer shadow-md"
               >
                 <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-                <span>⚡ Unlock All as Admin</span>
+                <span>Admin sign-in</span>
               </button>
             </div>
           )}
