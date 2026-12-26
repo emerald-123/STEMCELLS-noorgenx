@@ -167,7 +167,7 @@ class DynamicPDFDossierGenerator:
         d = Drawing(518, 120)
         d.add(Rect(0, 0, 518, 120, fillColor=colors.HexColor("#0F172A"), strokeColor=colors.HexColor("#1E293B"), strokeWidth=1, rx=6, ry=6))
 
-        fig_title = "Figure 3: Single-Cell UMAP Clonal Divergence Map (11,600 Beat AML Cells)" if is_oncology else "Figure 3: Single-Cell Atlas Trajectory (Lineage Specification)"
+        fig_title = "Figure 3: Single-Cell UMAP Clonal Divergence Map (illustrative model rendering, not Beat AML data)" if is_oncology else "Figure 3: Single-Cell Atlas Trajectory (Lineage Specification)"
         d.add(String(12, 106, fig_title, fontName="Helvetica-Bold", fontSize=9, fillColor=colors.HexColor("#38BDF8")))
         d.add(String(360, 106, "CELLxGENE Alignment Verified", fontName="Helvetica-Bold", fontSize=8, fillColor=colors.HexColor("#10B981")))
 
@@ -676,7 +676,7 @@ class DynamicPDFDossierGenerator:
 
         dossier_category = dossier_category or d_info.get("category", "ONCOLOGY / AML FLAGSHIP")
         dossier_title = d_info.get("title", f"CELLNOOR: {dossier_category.upper()} TARGET VALIDATION DOSSIER")
-        sample_id = sample_id or d_info.get("sample_id", "BEATAML_PATIENT_2026_COHORT")
+        sample_id = sample_id or d_info.get("sample_id", "ILLUSTRATIVE_AML_CASE_2026")
         indication = d_info.get("indication", "Menin-Inhibitor Resistance in NPM1/KMT2A-Driven Acute Myeloid Leukemia (AML)")
         market = d_info.get("market", "$2.4B+ Global AML Therapeutics Market")
         roi = d_info.get("roi", "$12M+ Phase 1/2 Trial Cost Reduction (Predicts MEN1 M327I resistance)")
@@ -697,14 +697,14 @@ class DynamicPDFDossierGenerator:
         lineage_cells_text = d_info.get("lineage_cells", "Functional Differentiated Cell")
 
         benchmarks_data = d_info.get("benchmarks", [
-            {"name": "Combination Ranking AUC", "cellNoorScore": "0.892 AUC", "standardBaseline": "0.550 Random", "netSuperiority": "+34.2% Superiority"},
-            {"name": "Escape Clone Sensitivity", "cellNoorScore": "0.845", "standardBaseline": "0.660 Linear DE", "netSuperiority": "+18.5% Superiority"},
+            {"name": "Combination Ranking AUC", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
+            {"name": "Escape Clone Sensitivity", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
             {"name": "FDA Teratoma Hazard Gate", "cellNoorScore": f"{s_teratoma:.2e}", "standardBaseline": "1.00e-04 Threshold", "netSuperiority": "PASS (Safety Margin)"},
             {"name": "Stem Cell Viability Preservation", "cellNoorScore": "85.4% Spared", "standardBaseline": "38.2% Baseline", "netSuperiority": "+47.2% Spared"},
         ])
 
         supporting_evidence = d_info.get("supporting_evidence", [
-            "GSE228325 Beat AML Combination Series [E1]",
+            "GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]",
             "DepMap MOLM-13 & MV4-11 Knockout (-1.42) [E3]",
             "Evo2 Escape Fitness Score (0.88) [E3]"
         ])

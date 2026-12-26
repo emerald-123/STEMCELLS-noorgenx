@@ -73,7 +73,7 @@ export default function QMatrixSimulator({ onSimulateUpdate, initialFractions, i
     const selectivityLocked = hscExpr > 2.0;
 
     const data = {
-      sample_id: "BEATAML_PATIENT_2026_COHORT",
+      sample_id: "ILLUSTRATIVE_AML_CASE_2026",
       timepoints,
       trajectories: { s1, s2, s3, s4, s5 },
       final_fractions: {

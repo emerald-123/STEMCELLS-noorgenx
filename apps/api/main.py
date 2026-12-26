@@ -158,9 +158,9 @@ def calculate_synergy_surface(req: SynergyRequest):
 @app.post("/api/v1/evidence/verify-claim", response_model=ClaimNode)
 def verify_claim(payload: Dict[str, Any]):
     statement = payload.get("statement", "KAT6A Inhibition Closes Menin Escape")
-    supporting = payload.get("supporting", ["GSE228325 Beat AML [E1]"])
+    supporting = payload.get("supporting", ["GSE228325 Menin-inhibitor scATAC-seq [E1]"])
     contradicting = payload.get("contradicting", [])
-    baselines = payload.get("baselines_beaten", ["Beat Random Ranking (+34.2%)"])
+    baselines = payload.get("baselines_beaten", ["Random-ranking and linear-DE baselines: no benchmark has been run"])
 
     return evidence_engine.verify_and_build_claim(
         statement=statement,

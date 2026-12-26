@@ -73,12 +73,12 @@ If target gene expression in healthy Normal HSC ($S_1$) exceeds $2.0 \text{ TPM}
 
 ## 4. Benchmark Validation & Multi-Cohort Results
 
-CellNoor was benchmarked against synthetic and real exome/RNA profiles from the Beat AML cohort (GSE228325) and DepMap cell line screens (MOLM-13, MV4-11):
+**No benchmark has been run.** An earlier draft of this section reported ranking accuracy and sensitivity figures attributed to the Beat AML cohort (GSE228325). That attribution was wrong: GSE228325 is a 2-sample single-cell ATAC-seq study (PMID 37055414), not a patient cohort, and the figures were not computed from any dataset. They are withdrawn pending a real benchmark.
 
 | Benchmark Metric | CellNoor Performance | Standard Baseline | Net Improvement |
 | :--- | :--- | :--- | :--- |
-| **Combination Ranking Accuracy** | **0.892 AUC** | 0.550 (Random Ranking) | **+34.2%** |
-| **Escape Clone Suppression** | **0.845 Sensitivity** | 0.660 (Linear DE) | **+18.5%** |
+| **Combination Ranking Accuracy** | not measured | n/a | not measured |
+| **Escape Clone Suppression** | not measured | n/a | not measured |
 | **FIM Parameter Identifiability** | $\lambda_{\min} = 4.0 \times 10^{-3}$ | Unconstrained | **IDENTIFIABLE** |
 | **FDA Teratoma Hazard Gate** | $S_{\text{teratoma}} = 4.12 \times 10^{-6}$ | N/A | **PASS ($\le 10^{-4}$)** |
 

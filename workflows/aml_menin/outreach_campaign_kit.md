@@ -18,7 +18,7 @@
 
 ### Category C: Translational Oncology Researchers & Clinical PIs
 - **Target Persona**: Academic Department Chairs, Leukemia Program Directors at NCI-designated Cancer Centers (e.g., MD Anderson, MSKCC, Dana-Farber, Fred Hutch).
-- **Core Value Hook**: "Evidence-audited cellular digital twins backed by Beat AML (GSE228325) and DepMap validation."
+- **Core Value Hook**: "Evidence-tagged cellular digital-twin simulations for NPM1/KMT2A AML (research use; no benchmark has been run yet)."
 
 ---
 
@@ -36,12 +36,9 @@
 > 
 > At Horizon Commerce LLC / NoorGenX, we’ve built **CellNoor**, a Cellular Digital Twin research environment engineered specifically for NPM1/KMT2A AML. By integrating 5-state transition Q-matrices with FIM identifiability solvers and FDA CBER safety gates, CellNoor simulates 14-day population dynamics to identify synergistic drug triplets that close escape pathways.
 > 
-> In our latest benchmark audit on Beat AML (GSE228325) data, CellNoor demonstrated:
-> - **+34.2% superiority** over random combination ranking
-> - **+18.5% improvement** over standard linear DE baselines
-> - **FDA CBER Teratoma Hazard Compliance** ($S_{\text{teratoma}} \le 10^{-4}$)
-> 
-> We have published the full case study: *"Predicting Menin-Inhibitor Escape: A Benchmark Audit on NPM1/KMT2A Resistance"* and would welcome 15 minutes to share our audited PDF dossier with your translational oncology team.
+> [REMOVED 2026-12-26: this paragraph cited benchmark figures (+34.2%, +18.5%) attributed to a Beat AML dataset (GSE228325). GSE228325 is a 2-sample scATAC-seq study, not a patient cohort, and no benchmark was run. Do not send benchmark claims until a real benchmark exists.]
+>
+> We have a research write-up of the simulation approach (no benchmark claims) and would welcome 15 minutes to share our audited PDF dossier with your translational oncology team.
 > 
 > Are you open to a brief call next Tuesday or Thursday?
 > 

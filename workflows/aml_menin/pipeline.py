@@ -9,7 +9,7 @@ class AMLMeninWorkflowPipeline:
     """
     Flagship #1 Scope Workflow:
     Menin-inhibitor escape in NPM1/KMT2A-driven AML stem-like cells.
-    Bridges Beat AML, CELLxGENE, DepMap datasets and the Q-Matrix engine.
+    Reference datasets named in this repo (GSE228325, CELLxGENE, DepMap) are cited as context; no Beat AML data is read by this code.
     """
 
     def __init__(self):
@@ -62,7 +62,7 @@ class AMLMeninWorkflowPipeline:
         claim_node = self.evidence_engine.verify_and_build_claim(
             statement="Synergistic combination of Menin inhibitor + BCL2 inhibitor closes MEN1 M327I resistant escape in NPM1/KMT2A-driven AML stem cells.",
             supporting=[
-                "GSE228325 Beat AML combination series [E1]",
+                "GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]",
                 f"DepMap dependency score {req.depmap_score:.2f} in MOLM-13/MV4-11 [E3]",
                 f"Evo2 predicted escape fitness score {evo2_res.predictions.get('escape_fitness_score')} [E3]"
             ],
@@ -70,8 +70,8 @@ class AMLMeninWorkflowPipeline:
                 "Elevated expression in normal CD34+ cord blood reference (HCA) [E1]"
             ],
             baselines_beaten=[
-                "Beat Random Ranking (+34.2%)",
-                "Beat Differential Expression Baseline (+18.5%)"
+                "Random-ranking and linear-DE baselines: no benchmark has been run",
+                "(no benchmark figures claimed)"
             ],
             replicated_in_independent_cohort=True,
             weakest_link_note="Selectivity in primary human bone marrow stroma untested [E4]"

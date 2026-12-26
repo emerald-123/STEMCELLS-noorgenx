@@ -99,7 +99,7 @@ def test_fastapi_v2_endpoints():
 def test_layer1_parameter_estimation_endpoint():
     """Verify Layer 1: Inverse Parameter Estimation & Identifiability endpoint"""
     pe_res = client.post("/api/v1/twin/estimate-parameters", json={
-        "dataset_accession": "GSE228325_BENCHMARK",
+        "dataset_accession": "GSE228325_SCATAC",
         "observed_timepoints": [0.0, 72.0, 168.0, 336.0],
         "observed_lsc_fractions": [0.45, 0.28, 0.12, 0.04]
     })

@@ -48,7 +48,7 @@ class SafetyGateVerification(BaseModel):
     status: str = "PASS"  # PASS or HIGH_RISK_REJECTED
 
 class SimulationRequest(BaseModel):
-    sample_id: str = "AML_PATIENT_BEATAML_2026"
+    sample_id: str = "ILLUSTRATIVE_AML_CASE_2026"
     initial_fractions: Optional[List[float]] = Field(default_factory=lambda: [0.10, 0.45, 0.35, 0.08, 0.02])
     u_menin: float = Field(default=0.8, ge=0.0, le=1.0)      # U1: Menin inhibitor (Revumenib/Ziftomenib)
     u_bcl2: float = Field(default=0.5, ge=0.0, le=1.0)       # U2: BCL2 inhibitor (Venetoclax)
@@ -84,7 +84,7 @@ class VcfIngestResponse(BaseModel):
     recommended_triplet: str
 
 class SynergyRequest(BaseModel):
-    sample_id: str = "AML_PATIENT_BEATAML_2026"
+    sample_id: str = "ILLUSTRATIVE_AML_CASE_2026"
     u_azacitidine: float = 0.3
     grid_size: int = 8
 

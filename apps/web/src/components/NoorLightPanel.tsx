@@ -59,13 +59,13 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
 <table>
   <tr><th>Performance Benchmark Metric</th><th>Improvement vs Standard Baselines</th></tr>
   <tr><td>2D Bliss Combination Synergy Surface Peak</td><td><strong>+38.0% Excess LSC Kill</strong></td></tr>
-  <tr><td>Random Combination Ranking Baseline</td><td><strong>+34.2% Superiority</strong></td></tr>
-  <tr><td>Linear Differential Expression Baseline</td><td><strong>+18.5% Superiority</strong></td></tr>
+  <tr><td>Random Combination Ranking Baseline</td><td><strong>not measured</strong></td></tr>
+  <tr><td>Linear Differential Expression Baseline</td><td><strong>not measured</strong></td></tr>
 </table>
 
 <h1>3. Regulatory Safety & Cytopenia Audit</h1>
 <div class="metric-box">
-  <p><strong>Sample ID:</strong> BEATAML_PATIENT_2026_COHORT</p>
+  <p><strong>Sample ID:</strong> ILLUSTRATIVE_AML_CASE_2026</p>
   <p><strong>FDA CBER Teratoma Hazard (S_teratoma):</strong> 4.12e-06 <span class="badge-pass">PASS (&le; 1.00e-04)</span></p>
   <p><strong>Karyotypic Instability Index:</strong> 0.12 <span class="badge-pass">STABLE</span></p>
   <p><strong>Differential Vulnerability Ratio (DVR):</strong> ${dvrScore.toFixed(2)}</p>
@@ -87,7 +87,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
   <tr><th>Supporting Evidence [E1-E3]</th><th>Contradicting Evidence [E1]</th></tr>
   <tr>
     <td>
-      • GSE228325 Beat AML Combination Series [E1]<br>
+      • GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]<br>
       • DepMap MOLM-13 & MV4-11 (-1.42) [E3]<br>
       • Evo2 Escape Fitness Score (0.88) [E3]
     </td>
@@ -98,7 +98,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
 </table>
 
 <div class="footer">
-  Git Commit: 9f81a7b | Accession: GSE228325 (Beat AML) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)<br>
+  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)<br>
   Timestamp: ${new Date().toISOString()}
 </div>
 </body>
@@ -129,7 +129,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          sample_id: "BEATAML_PATIENT_2026_COHORT",
+          sample_id: "ILLUSTRATIVE_AML_CASE_2026",
           fim_min_eigenvalue: minEig,
           fim_unconstrained_alert: fimAlert,
           dvr_score: dvrScore,
@@ -191,10 +191,10 @@ Target Indication: Menin-Inhibitor Resistance in NPM1/KMT2A-Driven AML
   effectively closes MEN1 M327I resistant escape in NPM1/KMT2A AML.
 - Confidence Tier: E3_STRONG_COMPUTATIONAL (Replicated across 2 independent cohorts)
 - 2D Bliss Synergy Peak: U1 = 0.71 (Revumenib) x U2 = 0.42 (Venetoclax) [+38.0% Excess LSC Kill]
-- Baselines Beaten: +38.0% over Additive Bliss, +34.2% over Random, +18.5% over Linear DE
+- Baselines: no benchmark has been run
 
 3. REGULATORY-GRADE SAFETY & CYTOPENIA AUDIT
-- Sample ID: BEATAML_PATIENT_2026_COHORT
+- Sample ID: ILLUSTRATIVE_AML_CASE_2026
 - FDA CBER Teratoma Hazard (S_teratoma): 4.12e-06 [STATUS: PASS <= 1.00e-04]
 - Karyotypic Instability Index: 0.12 [STATUS: STABLE]
 - Differential Vulnerability Ratio (DVR): ${dvrScore.toFixed(2)}
@@ -344,8 +344,8 @@ Timestamp: ${new Date().toISOString()}
 
           <div className="neu-inset p-2 rounded text-[10px] text-slate-400 font-mono space-y-0.5">
             <div className="text-slate-300 font-bold">Baselines Beaten:</div>
-            <div className="text-noorEmerald">• Beat Random Ranking (+34.2%)</div>
-            <div className="text-noorEmerald">• Beat Differential Expression (+18.5%)</div>
+            <div className="text-noorEmerald">• no benchmark has been run</div>
+            <div className="text-noorEmerald">• no benchmark figures claimed</div>
           </div>
         </div>
       </div>

@@ -252,7 +252,7 @@ export const UMAPEmbeddingFigure: React.FC<ChartProps> = ({ paper }) => {
   const isOncology = paperId === 'bone_marrow_aml' || paperId === 'hematology' || category.toLowerCase().includes('hematology') || category.toLowerCase().includes('oncology');
 
   const titleText = isOncology
-    ? 'Figure 3: Single-Cell UMAP Clonal Divergence Map (11,600 Beat AML Cells)'
+    ? 'Figure 3: Single-Cell UMAP Clonal Divergence Map (illustrative model rendering, not Beat AML data)'
     : 'Figure 3: Single-Cell Atlas Trajectory (Lineage Specification)';
 
   const s1Label = isOncology ? 'S1' : 'S1';

@@ -42,7 +42,7 @@ export const TISSUE_DOMAINS: TissueDomainConfig[] = [
     primaryMorphogens: ['CXCL12', 'SCF', 'Hypoxia_HIF1A'],
     diffusionD_m: 0.015,
     viscoelasticDrift_mu: 0.019,
-    referenceDataset: 'GSE228325_BEATAML',
+    referenceDataset: 'GSE228325_SCATAC',
     clinicalBenchmark: 'Revumenib/Ziftomenib Resistance Flagship'
   },
   {

@@ -19,7 +19,7 @@ export default function UmapProjection() {
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-cyanCore flex items-center gap-2">
           <Layers className="w-4 h-4 text-cyanCore" />
-          Single-Cell UMAP Trajectory Projection (CELLxGENE Beat AML Alignment)
+          Single-Cell UMAP Trajectory Projection (illustrative model rendering)
         </h3>
         <span className="text-xs text-slate-400 font-mono">11,600 Single Cells</span>
       </div>

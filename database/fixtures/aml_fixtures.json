@@ -2,8 +2,8 @@
   "datasets": [
     {
       "accession": "GSE228325",
-      "name": "Beat AML Menin-Inhibitor Combination Series",
-      "samples_count": 48,
+      "name": "Menin inhibitor + epigenetic co-dependency scATAC-seq (PMID 37055414)",
+      "samples_count": 2,
       "mutational_profile": {
         "NPM1": "mutated",
         "KMT2A": "rearranged",
@@ -11,7 +11,7 @@
         "FLT3": "ITD"
       },
       "cell_states": {
-        "S1_NORMAL_HSC": 0.10,
+        "S1_NORMAL_HSC": 0.1,
         "S2_LSC_PERSISTENT": 0.45,
         "S3_PROGENITOR_BLAST": 0.35,
         "S4_DIFFERENTIATED": 0.08,
@@ -37,5 +37,6 @@
         "KAT6A": 0.8
       }
     }
-  ]
+  ],
+  "_provenance": "GSE228325 is a 2-sample scATAC-seq study (Fiskus et al., PMID 37055414), not the Beat AML cohort. The mutational_profile and cell_states below are AUTHORED illustrative model inputs, not values measured in GSE228325. HCA_BM_CD34 values are likewise unverified placeholders."
 }

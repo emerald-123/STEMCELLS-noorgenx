@@ -90,15 +90,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
       },
       {
         name: 'Combination Ranking AUC',
-        cellNoorScore: '0.892 AUC',
+        cellNoorScore: 'not measured',
         standardBaseline: '0.550 (Random)',
-        netSuperiority: '+34.2% Superiority',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Escape Clone Sensitivity',
-        cellNoorScore: '0.845',
+        cellNoorScore: 'not measured',
         standardBaseline: '0.660 (Linear DE)',
-        netSuperiority: '+18.5% Superiority',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -107,7 +107,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
       'Protects IP through predictive synergy modeling',
     ],
     regulatoryAudit: {
-      sampleId: 'BEATAML_PATIENT_2026_COHORT',
+      sampleId: 'ILLUSTRATIVE_AML_CASE_2026',
       teratomaScore: '4.12e-06',
       teratomaStatus: 'PASS',
       karyotypeScore: '0.12 (STABLE)',
@@ -116,7 +116,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     evidenceGraph: {
       supporting: [
-        'GSE228325 Beat AML Combination Series [E1]',
+        'GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]',
         'DepMap MOLM-13 & MV4-11 Knockout (-1.42) [E3]',
         'Evo2 Escape Fitness Score (0.88) [E3]',
       ],
