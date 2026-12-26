@@ -912,7 +912,9 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC (amjad@noorgenx.com
               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                 paper.regulatoryAudit.teratomaStatus === 'PASS'
                   ? 'bg-noorEmerald/20 text-noorEmerald border border-noorEmerald/40'
-                  : 'bg-red-500/20 text-red-400 border border-red-400/40'
+                  : paper.regulatoryAudit.teratomaStatus === 'NOT_MEASURED'
+                    ? 'bg-slate-500/20 text-slate-300 border border-slate-400/40'
+                    : 'bg-red-500/20 text-red-400 border border-red-400/40'
               }`}
             >
               {paper.regulatoryAudit.teratomaStatus}
@@ -936,7 +938,7 @@ Generated via CellNoor Platform Suite | Horizon Commerce LLC (amjad@noorgenx.com
               <span className="text-slate-400">Differential Vulnerability (DVR):</span>
               <span className="text-noorEmerald font-bold">{paper.regulatoryAudit.dvrSelectivity}</span>
             </div>
-            <div className="text-[11px] text-noorEmerald bg-noorEmerald/10 p-2 rounded border border-noorEmerald/20 text-center font-bold">
+            <div className="text-[11px] text-slate-300 bg-slate-500/10 p-2 rounded border border-slate-400/20 text-center font-bold">
               {paper.regulatoryAudit.normalSelectivityStatus}
             </div>
           </div>

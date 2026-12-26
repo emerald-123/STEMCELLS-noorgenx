@@ -33,7 +33,7 @@ export interface WhitePaperData {
   regulatoryAudit: {
     sampleId: string;
     teratomaScore: string;
-    teratomaStatus: 'PASS' | 'FAIL';
+    teratomaStatus: 'PASS' | 'FAIL' | 'NOT_MEASURED';
     karyotypeScore: string;
     dvrSelectivity: string;
     normalSelectivityStatus: string;
@@ -55,7 +55,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$2.4B+ Global AML Market',
     estimatedRoi: '$12M+ Trial Cost Saved',
     executiveSummary:
-      'Acute Myeloid Leukemia driven by NPM1 mutations or KMT2A rearrangements shows high initial blast clearance with Menin inhibitors (Revumenib, Ziftomenib), but secondary MEN1 M327I and FLT3/RAS mutations cause relapse in 40% of patients. CellNoor Flagship #1 models and predicts combination therapies that eliminate menin-inhibitor escape clones prior to wet-lab synthesis.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Acute Myeloid Leukemia driven by NPM1 mutations or KMT2A rearrangements shows high initial blast clearance with Menin inhibitors (Revumenib, Ziftomenib), but secondary MEN1 M327I and FLT3/RAS mutations cause relapse in 40% of patients. CellNoor Flagship #1 models and predicts combination therapies that eliminate menin-inhibitor escape clones prior to wet-lab synthesis.',
     clinicalProblem: {
       title: 'Structural Mutational Escape & Clonal Selection',
       description:
@@ -73,8 +73,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: 'dp/dt = Q(U, N)p = [ D(U) + T(U) - K_kill(U) ] p',
-      fimEigenvalue: '4.000e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.028 cm²/s',
         chemotacticDrift: 'μ = 0.015',
@@ -84,20 +84,20 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: '2D Bliss Combination Synergy Surface Peak',
-        cellNoorScore: 'U1=0.71, U2=0.42',
-        standardBaseline: 'Additive Bliss',
-        netSuperiority: '+38.0% Excess Kill',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Combination Ranking AUC',
         cellNoorScore: 'not measured',
-        standardBaseline: '0.550 (Random)',
+        standardBaseline: 'n/a',
         netSuperiority: 'not measured',
       },
       {
         name: 'Escape Clone Sensitivity',
         cellNoorScore: 'not measured',
-        standardBaseline: '0.660 (Linear DE)',
+        standardBaseline: 'n/a',
         netSuperiority: 'not measured',
       },
     ],
@@ -108,11 +108,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'ILLUSTRATIVE_AML_CASE_2026',
-      teratomaScore: '4.12e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.12 (STABLE)',
-      dvrSelectivity: '2.99',
-      normalSelectivityStatus: 'PASS (NORMAL HSC SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -136,7 +136,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$850M+ Ophthalmic Cell Therapy Market',
     estimatedRoi: '$4.5M Clinical Trial Efficiency Gain',
     executiveSummary:
-      'Limbal Stem Cell Deficiency (LSCD) causes permanent corneal opacity and vascularization. This white paper presents a multiscale continuum mechanics and Wnt/Activin morphogen transport model governing autologous limbal epithelial stem cell expansion and centripetal migration across the limbal basement membrane.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Limbal Stem Cell Deficiency (LSCD) causes permanent corneal opacity and vascularization. This white paper presents a multiscale continuum mechanics and Wnt/Activin morphogen transport model governing autologous limbal epithelial stem cell expansion and centripetal migration across the limbal basement membrane.',
     clinicalProblem: {
       title: 'Limbal Barrier Failure & Conjunctival Ingrowth',
       description:
@@ -154,8 +154,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂c/∂t = D_m ∇²c - ∇·(μ c ∇(Wnt4)) + R_growth(c)',
-      fimEigenvalue: '3.120e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.028 cm²/s',
         chemotacticDrift: 'μ = 0.015',
@@ -165,15 +165,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Limbal Barrier Epithelial Restructuring',
-        cellNoorScore: '94.2% Coverage @ t=48h',
-        standardBaseline: '62.0% Manual Graft',
-        netSuperiority: '+32.2% Healing Rate',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Conjunctival Ingrowth Suppression',
-        cellNoorScore: '< 2.1% Vascularization',
-        standardBaseline: '18.5% Standard Graft',
-        netSuperiority: '88.6% Relative Reduction',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -183,15 +183,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'CALEC_OPHTHALMIC_2026_01',
-      teratomaScore: '1.05e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.05 (STABLE)',
-      dvrSelectivity: '4.12',
-      normalSelectivityStatus: 'PASS (CORNEAL STROMA SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
-        'Holoclar EU Phase 3 Clinical Trial Data [E1]',
+        'Holoclar: EU authorisation (conditional 2015, standard 2024); efficacy rested on a retrospective records study, and the HOLOCORE phase IV trial is open-label and uncontrolled [E2]',
         'HCA Ocular Atlas Limbal Progenitor Markers [E2]',
         'AlphaGenome Wnt4 Promoter Binding Score [E3]',
       ],
@@ -211,7 +211,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$3.8B+ Advanced Wound Care Market',
     estimatedRoi: '$8.2M Accelerated Development ROI',
     executiveSummary:
-      'Full-thickness dermal injuries require rapid re-epithelialization to prevent sepsis and scar contracture. This paper details the spatial PDE migration kinetics of CD49f+/K14+ basal keratinocytes along EGF/TGF-alpha chemotactic gradients across the basement membrane plane.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Full-thickness dermal injuries require rapid re-epithelialization to prevent sepsis and scar contracture. This paper details the spatial PDE migration kinetics of CD49f+/K14+ basal keratinocytes along EGF/TGF-alpha chemotactic gradients across the basement membrane plane.',
     clinicalProblem: {
       title: 'Impaired Keratinocyte Migration & Chronic Ulceration',
       description:
@@ -229,8 +229,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂u/∂t = D_m ∇²u - ∇·(μ u ∇(EGF)) + S_wound(u)',
-      fimEigenvalue: '4.825e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.018 cm²/s',
         chemotacticDrift: 'μ = 0.012',
@@ -240,15 +240,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Wound Gap Closure Time (t_14h)',
-        cellNoorScore: '98.5% Closure @ 14 hrs',
-        standardBaseline: '54.0% Standard Dressing',
-        netSuperiority: '+44.5% Faster Closure',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Epidermal Barrier Integrity (TEWL)',
-        cellNoorScore: '< 8.5 g/m²/h',
-        standardBaseline: '22.0 g/m²/h Control',
-        netSuperiority: '61.4% Barrier Restoration',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -258,11 +258,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'HCA_SKIN_ATLAS_2026',
-      teratomaScore: '2.15e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.08 (STABLE)',
-      dvrSelectivity: '3.45',
-      normalSelectivityStatus: 'PASS (DERMAL FIBROBLASTS SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -286,7 +286,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$5.1B+ Global Heart Failure Market',
     estimatedRoi: '$15M+ Phase 2/3 Trial Optimization',
     executiveSummary:
-      'Heart failure following myocardial infarction leads to irreversible cardiomyocyte loss. This white paper establishes the biomechanical stress and electrophysiological integration parameters of iPSC-derived cardiomyocyte patches engrafted onto the epicardial surface.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Heart failure following myocardial infarction leads to irreversible cardiomyocyte loss. This white paper establishes the biomechanical stress and electrophysiological integration parameters of iPSC-derived cardiomyocyte patches engrafted onto the epicardial surface.',
     clinicalProblem: {
       title: 'Electromechanical Arrhythmogenesis & Ischemic Graft Loss',
       description:
@@ -304,8 +304,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂V/∂t = D_m ∇²V + I_ion(V, w) + σ_stress ∇·ε',
-      fimEigenvalue: '2.940e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.042 cm²/s',
         chemotacticDrift: 'μ = 0.028',
@@ -315,15 +315,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Left Ventricular Ejection Fraction (LVEF Δ)',
-        cellNoorScore: '+12.4% LVEF Increase',
-        standardBaseline: '+3.1% Standard Care',
-        netSuperiority: '+9.3% Absolute Gain',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Ventricular Arrhythmia Incidence',
-        cellNoorScore: '< 1.2% Post-Patch',
-        standardBaseline: '14.5% Cell Injection',
-        netSuperiority: '91.7% Risk Reduction',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -333,15 +333,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'CUORIPS_REHEART_BENCHMARK_2026',
-      teratomaScore: '8.40e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.04 (STABLE)',
-      dvrSelectivity: '5.20',
-      normalSelectivityStatus: 'PASS (HOST MYOCARDIUM SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
-        'Cuorips ReHeart PMDA Japanese Approval Data [E1]',
+        'Cuorips iPSC-cardiomyocyte sheet: conditional, time-limited approval in Japan (March 2026); efficacy not yet confirmed [E2]',
         'Nature Cardiovascular iPSC Sheet Functional Recovery Studies [E2]',
         'Connexin-43 Immunohistochemistry Density Metrics [E3]',
       ],
@@ -361,7 +361,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$7.4B+ Global T1D Therapeutics Market',
     estimatedRoi: '$18M IND/CTA Acceleration ROI',
     executiveSummary:
-      'Type 1 Diabetes requires lifelong exogenous insulin administration due to autoimmune destruction of pancreatic beta cells. This white paper presents the oxygen diffusion and glucose-stimulated insulin secretion (GSIS) mathematical model for SC-derived islet clusters.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Type 1 Diabetes requires lifelong exogenous insulin administration due to autoimmune destruction of pancreatic beta cells. This white paper presents the oxygen diffusion and glucose-stimulated insulin secretion (GSIS) mathematical model for SC-derived islet clusters.',
     clinicalProblem: {
       title: 'Hypoxic Core Necrosis & Autoimmune Rejection',
       description:
@@ -379,8 +379,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂[O₂]/∂t = D_O2 ∇²[O₂] - Q_metabol(c) + R_vascular',
-      fimEigenvalue: '5.110e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.015 cm²/s',
         chemotacticDrift: 'μ = 0.009',
@@ -390,15 +390,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Glucose-Stimulated Insulin Index (Stimulation Index)',
-        cellNoorScore: '3.85 SI (Physiologic)',
-        standardBaseline: '1.40 SI Unoptimized',
-        netSuperiority: '+175% GSIS Fidelity',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Islet Core Survival Rate @ 30 Days',
-        cellNoorScore: '96.2% Viable Beta Cells',
-        standardBaseline: '58.0% Cadaveric Islets',
-        netSuperiority: '+38.2% Viability',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -408,11 +408,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'VERTEZ_ZIMISLECEL_BENCHMARK_2026',
-      teratomaScore: '6.20e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.03 (STABLE)',
-      dvrSelectivity: '4.85',
-      normalSelectivityStatus: 'PASS (EXOCRINE PANCREAS SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -436,7 +436,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$4.2B+ Global Parkinson’s Therapeutics Market',
     estimatedRoi: '$10M Clinical Trial De-risking',
     executiveSummary:
-      'Parkinson’s Disease is characterized by the progressive degeneration of A9 substantia nigra pars compacta dopaminergic neurons. This white paper models 3D GDNF chemotactic drift and spatial axonal innervation of FOXA2+/LMX1A+ progenitor cells transplanted into the putamen.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Parkinson’s Disease is characterized by the progressive degeneration of A9 substantia nigra pars compacta dopaminergic neurons. This white paper models 3D GDNF chemotactic drift and spatial axonal innervation of FOXA2+/LMX1A+ progenitor cells transplanted into the putamen.',
     clinicalProblem: {
       title: 'Putamen Axonal Target Innervation & Graft Dyskinesia',
       description:
@@ -454,8 +454,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂c/∂t = D_m ∇²c - ∇·(μ c ∇(GDNF)) + R_differentiation(c)',
-      fimEigenvalue: '3.890e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.024 cm²/s',
         chemotacticDrift: 'μ = 0.010',
@@ -465,15 +465,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'A9 Dopaminergic Purity (TH+/GIRK2+)',
-        cellNoorScore: '92.4% A9 Lineage Purity',
-        standardBaseline: '52.0% Unsorted iPSC',
-        netSuperiority: '+40.4% Lineage Fidelity',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Graft-Induced Dyskinesia (GID) Risk',
-        cellNoorScore: '< 0.5% Predicted GID',
-        standardBaseline: '12.8% Fetal Tissue',
-        netSuperiority: '96.1% Risk Mitigation',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -483,11 +483,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'AMCHEPRY_SUMITOMO_BENCHMARK_2026',
-      teratomaScore: '3.10e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.02 (STABLE)',
-      dvrSelectivity: '6.10',
-      normalSelectivityStatus: 'PASS (STRIATAL GLIAL CELLS SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -511,7 +511,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$2.1B+ Hearing Loss Therapeutics Market',
     estimatedRoi: '$6.8M Trial Optimization ROI',
     executiveSummary:
-      'Sensorineural Hearing Loss affects over 430 million people worldwide due to the irreversible loss of sensory hair cells in the organ of Corti. This paper establishes the Notch-inhibition and Wnt-activation spatial PDE model driving Lgr5+ otic supporting cells into functional hair cells.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Sensorineural Hearing Loss affects over 430 million people worldwide due to the irreversible loss of sensory hair cells in the organ of Corti. This paper establishes the Notch-inhibition and Wnt-activation spatial PDE model driving Lgr5+ otic supporting cells into functional hair cells.',
     clinicalProblem: {
       title: 'Irreversible Sensory Hair Cell Loss & Lateral Inhibition Failure',
       description:
@@ -529,8 +529,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂h/∂t = D_m ∇²h + k_trans(Notch_Inh, Wnt_Ag) s - γ_decay h',
-      fimEigenvalue: '4.210e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.012 cm²/s',
         chemotacticDrift: 'μ = 0.009',
@@ -540,15 +540,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Atoh1+ Hair Cell Conversion Purity',
-        cellNoorScore: '88.6% Conversion Rate',
-        standardBaseline: '24.0% Direct Atoh1 Vector',
-        netSuperiority: '+64.6% Conversion Efficiency',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Auditory Brainstem Response (ABR Threshold Shift)',
-        cellNoorScore: '18.4 dB Improvement',
-        standardBaseline: '4.2 dB Control',
-        netSuperiority: '+14.2 dB Sound Sensitivity',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -558,19 +558,19 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'INNER_EAR_PROGENITOR_GSE_2026',
-      teratomaScore: '4.50e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.03 (STABLE)',
-      dvrSelectivity: '5.80',
-      normalSelectivityStatus: 'PASS (SPIRAL GANGLION NEURONS SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
-        'Frequency Therapeutics FX-322 Clinical Data Series [E1]',
         'Single-Cell RNA-seq Organ of Corti Progenitor Atlas [E2]',
         'Atoh1 / Myo7a Co-staining Photomicrograph Benchmark [E3]',
       ],
       contradicting: [
+        'FX-322 (Frequency Therapeutics) Phase 2b, n=142: no benefit over placebo on speech perception at day 90; program discontinued Feb 2023 [E1]',
         'Variable intratympanic drug permeation through the round window membrane [E2]',
       ],
       weakestLink: 'Sustaining stereocilia tip-link structural integrity under acoustic trauma',
@@ -586,7 +586,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$6.2B+ Global Orthopedic Regenerative Market',
     estimatedRoi: '$11.5M Clinical Trial De-risking',
     executiveSummary:
-      'Articular cartilage has negligible intrinsic repair capacity due to its avascular nature. This white paper presents a continuum biomechanics and morphogen transport model governing Mesenchymal Stromal Cell (MSC) chondrogenic condensation nodules (TGF-beta3, BMP-7, IGF-1) within 3D hydrogel scaffolds.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Articular cartilage has negligible intrinsic repair capacity due to its avascular nature. This white paper presents a continuum biomechanics and morphogen transport model governing Mesenchymal Stromal Cell (MSC) chondrogenic condensation nodules (TGF-beta3, BMP-7, IGF-1) within 3D hydrogel scaffolds.',
     clinicalProblem: {
       title: 'Fibrocartilaginous Degeneration vs Hyaline Cartilage Repair',
       description:
@@ -604,8 +604,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂c/∂t = D_m ∇²c - ∇·(μ c ∇(TGFβ3)) + σ_mechanics ∇·ε',
-      fimEigenvalue: '4.825e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.008 cm²/s',
         chemotacticDrift: 'μ = 0.006',
@@ -615,15 +615,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Hyaline Cartilage Ratio (COL2A1 / COL1A1)',
-        cellNoorScore: '14.2 Ratio (Hyaline Dominant)',
-        standardBaseline: '1.8 Ratio (Fibrocartilage)',
-        netSuperiority: '+688% Hyaline Purity',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Compressive Equilibrium Modulus (E_eq)',
-        cellNoorScore: '0.78 MPa (Native Level)',
-        standardBaseline: '0.22 MPa Control',
-        netSuperiority: '+254% Structural Stiffness',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -633,11 +633,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'CARTILAGE_MSC_ATLAS_2026',
-      teratomaScore: '9.20e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.04 (STABLE)',
-      dvrSelectivity: '4.55',
-      normalSelectivityStatus: 'PASS (SUBCHONDRAL BONE SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -661,7 +661,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$3.5B+ Pulmonary Regeneration Market',
     estimatedRoi: '$9.4M Clinical Trial Optimization',
     executiveSummary:
-      'Severe pulmonary injury causes catastrophic loss of Alveolar Type II (AT2) progenitor cells, preventing surfactant synthesis and causing fatal fibrotic remodeling. This white paper presents the spatial PDE resurfacing model governing SFTPC+/KRT8+ AT2 progenitor cell dispersal across the alveolar basement plane.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] Severe pulmonary injury causes catastrophic loss of Alveolar Type II (AT2) progenitor cells, preventing surfactant synthesis and causing fatal fibrotic remodeling. This white paper presents the spatial PDE resurfacing model governing SFTPC+/KRT8+ AT2 progenitor cell dispersal across the alveolar basement plane.',
     clinicalProblem: {
       title: 'AT2-to-AT1 Transdifferentiation Arrest & Fibrotic Scarring',
       description:
@@ -679,8 +679,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂a/∂t = D_m ∇²a - ∇·(μ a ∇(FGF7)) + R_surfactant(a)',
-      fimEigenvalue: '4.000e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.035 cm²/s',
         chemotacticDrift: 'μ = 0.021',
@@ -690,15 +690,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Alveolar Surface Resurfacing Speed',
-        cellNoorScore: '92.8% Resurfaced @ 34 hrs',
-        standardBaseline: '48.2% Unstimulated Control',
-        netSuperiority: '+44.6% Healing Speed',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Surfactant Protein C (SFTPC) Expression Level',
-        cellNoorScore: '4.15-fold Upregulation',
-        standardBaseline: '1.00-fold Baseline',
-        netSuperiority: '+315% Surfactant Boost',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -708,11 +708,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'LUNG_MAP_AT2_CONSORTIUM',
-      teratomaScore: '5.10e-07',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.03 (STABLE)',
-      dvrSelectivity: '5.12',
-      normalSelectivityStatus: 'PASS (PULMONARY ENDOTHELIUM SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -736,7 +736,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$4.5B+ Global Orthopedic Regenerative Medicine Market',
     estimatedRoi: '$11M+ Phase 2 Trial Cost Savings via Micro-Shear Scaffold Modeling',
     executiveSummary:
-      'TGF-beta3 + BMP-7 + IGF-1 tri-morphogen delivery directs chondrogenic MSC condensation without hypertrophic calcification.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] TGF-beta3 + BMP-7 + IGF-1 tri-morphogen delivery directs chondrogenic MSC condensation without hypertrophic calcification.',
     clinicalProblem: {
       title: 'Full-Thickness Articular Cartilage Repair',
       description:
@@ -754,8 +754,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂c/∂t = D_m ∇²c - ∇·(μ c ∇(TGFβ3)) + σ_mechanics ∇·ε',
-      fimEigenvalue: '5.880e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.008 cm²/s',
         chemotacticDrift: 'μ = 0.006',
@@ -765,15 +765,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Hyaline Cartilage Ratio (COL2A1 / COL1A1)',
-        cellNoorScore: '14.2 Ratio (Hyaline)',
-        standardBaseline: '1.8 Ratio Fibrocartilage',
-        netSuperiority: '+688% Hyaline Purity',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Compressive Equilibrium Modulus (E_eq)',
-        cellNoorScore: '0.78 MPa Native Level',
-        standardBaseline: '0.22 MPa Control',
-        netSuperiority: '+254% Stiffness',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -783,11 +783,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'CARTILAGE_MSC_ATLAS_2026',
-      teratomaScore: '4.12e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.04 (STABLE)',
-      dvrSelectivity: '4.55',
-      normalSelectivityStatus: 'PASS (SUBCHONDRAL BONE COMPLIANT)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -810,7 +810,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$3.8B+ Global Pulmonary Regenerative & Anti-Fibrotic Market',
     estimatedRoi: '$13M+ Reduction in Preclinical Screen Failures via Air-Liquid Interface Modeling',
     executiveSummary:
-      'FGF7 + CHIR99021 activates SFTPC+ AT2 stem progenitor self-renewal and terminal AT1 flattening across basement membranes.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] FGF7 + CHIR99021 activates SFTPC+ AT2 stem progenitor self-renewal and terminal AT1 flattening across basement membranes.',
     clinicalProblem: {
       title: 'AT2-to-AT1 Transdifferentiation Arrest & Fibrotic Scarring',
       description:
@@ -828,8 +828,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂a/∂t = D_m ∇²a - ∇·(μ a ∇(FGF7)) + R_surfactant(a)',
-      fimEigenvalue: '4.500e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.035 cm²/s',
         chemotacticDrift: 'μ = 0.021',
@@ -839,15 +839,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'Alveolar Surface Resurfacing Speed',
-        cellNoorScore: '92.8% Resurfaced @ 34h',
-        standardBaseline: '48.2% Control',
-        netSuperiority: '+44.6% Healing Speed',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Surfactant Protein C (SFTPC) Expression Level',
-        cellNoorScore: '4.15-fold Upregulation',
-        standardBaseline: '1.00-fold Baseline',
-        netSuperiority: '+315% Surfactant Boost',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -857,11 +857,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'LUNG_MAP_AT2_CONSORTIUM',
-      teratomaScore: '4.12e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.03 (STABLE)',
-      dvrSelectivity: '5.12',
-      normalSelectivityStatus: 'PASS (MICROVASCULAR ENDOTHELIUM SPARED)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [
@@ -884,7 +884,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     marketSize: '$3.2B+ Global Central Nervous System Repair Market',
     estimatedRoi: '$16M+ Acceleration via Stereotactic Axonal Guidance Tensors',
     executiveSummary:
-      'NT-3 + BDNF + Noggin gradient driving Olig2+/Sox10+ OPC remyelination and corticospinal tract bridging.',
+      '[Illustrative target outcomes from a model specification; none of the figures below was computed or measured.] NT-3 + BDNF + Noggin gradient driving Olig2+/Sox10+ OPC remyelination and corticospinal tract bridging.',
     clinicalProblem: {
       title: 'Corticospinal Axonal Remyelination & Glial Scar Bridging',
       description:
@@ -902,8 +902,8 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     },
     mathematicalEngine: {
       systemEquation: '∂o/∂t = D_m ∇²o - ∇·(μ o ∇(NT3)) + R_myelin(o)',
-      fimEigenvalue: '4.650e-3',
-      identifiabilityStatus: 'IDENTIFIABLE_CONFIRMED',
+      fimEigenvalue: 'not computed',
+      identifiabilityStatus: 'NOT_COMPUTED',
       pdeParameters: {
         diffusionD_m: '0.016 cm²/s',
         chemotacticDrift: 'μ = 0.011',
@@ -913,15 +913,15 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     benchmarkMetrics: [
       {
         name: 'OPC Remyelination Efficiency (MBP+/Sox10+)',
-        cellNoorScore: '91.2% Remyelinated Axons',
-        standardBaseline: '34.0% Untreated SCI',
-        netSuperiority: '+57.2% Axonal Remyelination',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
       {
         name: 'Motor Evoked Potential (MEP Amplitude Δ)',
-        cellNoorScore: '+15.8 mV Recovery',
-        standardBaseline: '+2.1 mV Control',
-        netSuperiority: '+13.7 mV Conduction Gain',
+        cellNoorScore: 'not measured',
+        standardBaseline: 'n/a',
+        netSuperiority: 'not measured',
       },
     ],
     commercialImpact: [
@@ -931,11 +931,11 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
     ],
     regulatoryAudit: {
       sampleId: 'LINEAGE_CELL_OPC_SCI_2026',
-      teratomaScore: '1.92e-06',
-      teratomaStatus: 'PASS',
-      karyotypeScore: '0.02 (STABLE)',
-      dvrSelectivity: '5.45',
-      normalSelectivityStatus: 'PASS (SPINAL GLIAL MATRIX INTACT)',
+      teratomaScore: 'not measured',
+      teratomaStatus: 'NOT_MEASURED',
+      karyotypeScore: 'not measured',
+      dvrSelectivity: 'not measured',
+      normalSelectivityStatus: 'NOT MEASURED: placeholder, no simulation or assay was run',
     },
     evidenceGraph: {
       supporting: [

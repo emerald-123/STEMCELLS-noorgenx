@@ -699,8 +699,8 @@ class DynamicPDFDossierGenerator:
         benchmarks_data = d_info.get("benchmarks", [
             {"name": "Combination Ranking AUC", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
             {"name": "Escape Clone Sensitivity", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
-            {"name": "FDA Teratoma Hazard Gate", "cellNoorScore": f"{s_teratoma:.2e}", "standardBaseline": "1.00e-04 Threshold", "netSuperiority": "PASS (Safety Margin)"},
-            {"name": "Stem Cell Viability Preservation", "cellNoorScore": "85.4% Spared", "standardBaseline": "38.2% Baseline", "netSuperiority": "+47.2% Spared"},
+            {"name": "FDA Teratoma Hazard Gate", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
+            {"name": "Stem Cell Viability Preservation", "cellNoorScore": "not measured", "standardBaseline": "n/a", "netSuperiority": "not measured"},
         ])
 
         supporting_evidence = d_info.get("supporting_evidence", [
