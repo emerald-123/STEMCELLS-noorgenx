@@ -118,7 +118,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
       supporting: [
         'GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]',
         'DepMap MOLM-13 & MV4-11 Knockout (-1.42) [E3]',
-        'Evo2 Escape Fitness Score (0.88) [E3]',
+        'Evo2 escape-fitness score 0.88: placeholder constant, no Evo2 model was run [unsupported]',
       ],
       contradicting: [
         'Elevated expression in normal CD34+ cord blood (HCA reference) [E1]',
@@ -193,7 +193,7 @@ export const WHITE_PAPERS: Record<string, WhitePaperData> = {
       supporting: [
         'Holoclar: EU authorisation (conditional 2015, standard 2024); efficacy rested on a retrospective records study, and the HOLOCORE phase IV trial is open-label and uncontrolled [E2]',
         'HCA Ocular Atlas Limbal Progenitor Markers [E2]',
-        'AlphaGenome Wnt4 Promoter Binding Score [E3]',
+        'AlphaGenome Wnt4 promoter score: placeholder, no AlphaGenome model was run [unsupported]',
       ],
       contradicting: [
         'Transient IL-6 elevation in severe alkaline burn models [E2]',

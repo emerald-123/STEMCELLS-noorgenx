@@ -8,6 +8,7 @@ class AdapterOutput(BaseModel):
     commercial_use_permitted: bool
     predictions: Dict[str, Any]
     fallback_applied: bool = False
+    stub: bool = True  # every adapter in this module returns fixed constants; no model is run
     licensing_note: Optional[str] = None
 
 class BaseModelAdapter(ABC):

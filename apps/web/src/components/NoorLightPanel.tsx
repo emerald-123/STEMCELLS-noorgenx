@@ -89,7 +89,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
     <td>
       • GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]<br>
       • DepMap MOLM-13 & MV4-11 (-1.42) [E3]<br>
-      • Evo2 Escape Fitness Score (0.88) [E3]
+      • Evo2 escape-fitness score 0.88: placeholder, no model run [unsupported]
     </td>
     <td>
       • Elevated expression in normal CD34+ cord blood (HCA reference) [E1]
@@ -98,7 +98,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
 </table>
 
 <div class="footer">
-  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)<br>
+  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br>
   Timestamp: ${new Date().toISOString()}
 </div>
 </body>
@@ -209,12 +209,12 @@ Target Indication: Menin-Inhibitor Resistance in NPM1/KMT2A-Driven AML
 - ODE Population Solver Engine: Dormand-Prince / RK4 14-Day Trajectory Integrator
 
 5. MULTI-OMICS EVIDENCE GRAPH (WHY-GRAPH)
-- Supporting Evidence: GSE228325 [E1], DepMap -1.42 [E3], Evo2 0.88 [E3]
+- Supporting Evidence: GSE228325 [E1], DepMap -1.42 [E3], Evo2 0.88 (placeholder) [unsupported]
 - Contradicting Evidence: CD34+ cord blood expression reference [E1]
 
 6. PROVENANCE & COMPLIANCE CHECKSUM
 Git Commit: 9f81a7b | Accession: GSE228325 | Operator: amjad@noorgenx.com
-License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)
+License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)
 Timestamp: ${new Date().toISOString()}
 ================================================================================
 `;
@@ -330,7 +330,7 @@ Timestamp: ${new Date().toISOString()}
               <ul className="text-slate-300 space-y-0.5">
                 <li>• GSE228325 [E1]</li>
                 <li>• DepMap -1.42 [E3]</li>
-                <li>• Evo2 score [E3]</li>
+                <li>• Evo2 score (placeholder) [unsupported]</li>
               </ul>
             </div>
 

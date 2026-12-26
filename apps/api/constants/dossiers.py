@@ -23,7 +23,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 4.12e-06,
         "teratoma_passed": True,
         "dvr_score": 2.99,
-        "selectivity": "PASS (NORMAL HSC SPARED)",
+        "selectivity": "NOT MEASURED (NORMAL HSC SPARED)",
         "diffusion_dm": "0.028 cm²/s",
         "chemotactic_drift": "[0.028, 0.011, 0.001]",
         "tissue_stress": "0.0482 kPa",
@@ -36,7 +36,7 @@ DOSSIER_DATA = {
         "supporting_evidence": [
             "GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]",
             "DepMap MOLM-13 & MV4-11 Knockout (-1.42) [E3]",
-            "Evo2 Escape Fitness Score (0.88) [E3]"
+            "Evo2 escape-fitness score 0.88: placeholder constant, no Evo2 model was run [unsupported]"
         ],
         "contradicting_evidence": [
             "Elevated expression in normal CD34+ cord blood (HCA reference) [E1]"
@@ -65,7 +65,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 2.10e-06,
         "teratoma_passed": True,
         "dvr_score": 4.12,
-        "selectivity": "PASS (CORNEAL STROMA SPARED)",
+        "selectivity": "NOT MEASURED (CORNEAL STROMA SPARED)",
         "diffusion_dm": "0.018 cm²/s",
         "chemotactic_drift": "[0.015, 0.008, 0.000]",
         "tissue_stress": "0.0345 kPa",
@@ -78,7 +78,7 @@ DOSSIER_DATA = {
         "supporting_evidence": [
             "GSE112084 CALEC Autologous Limbal Series [E1]",
             "NEI Corneal Regeneration Benchmark [E2]",
-            "AlphaGenome Wnt4 Promoter Binding Score [E3]"
+            "AlphaGenome Wnt4 promoter score: placeholder, no AlphaGenome model was run [unsupported]"
         ],
         "contradicting_evidence": [
             "Transient neovascularization markers under high VEGF [E1]"
@@ -107,7 +107,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 4.12e-06,
         "teratoma_passed": True,
         "dvr_score": 5.20,
-        "selectivity": "PASS (HOST MYOCARDIUM COMPLIANT)",
+        "selectivity": "NOT MEASURED (HOST MYOCARDIUM COMPLIANT)",
         "diffusion_dm": "0.045 cm²/s",
         "chemotactic_drift": "[0.045, 0.022, 0.005]",
         "tissue_stress": "1.4819 kPa",
@@ -149,7 +149,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 1.85e-06,
         "teratoma_passed": True,
         "dvr_score": 6.10,
-        "selectivity": "PASS (STRIATAL MATRIX INTACT)",
+        "selectivity": "NOT MEASURED (STRIATAL MATRIX INTACT)",
         "diffusion_dm": "0.038 cm²/s",
         "chemotactic_drift": "[0.038, 0.015, 0.003]",
         "tissue_stress": "0.2238 kPa",
@@ -191,7 +191,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 3.10e-06,
         "teratoma_passed": True,
         "dvr_score": 4.85,
-        "selectivity": "PASS (MICROVASCULAR GRAFT STABLE)",
+        "selectivity": "NOT MEASURED (MICROVASCULAR GRAFT STABLE)",
         "diffusion_dm": "0.021 cm²/s",
         "chemotactic_drift": "[0.021, 0.012, 0.001]",
         "tissue_stress": "0.1250 kPa",
@@ -233,7 +233,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 2.15e-06,
         "teratoma_passed": True,
         "dvr_score": 3.45,
-        "selectivity": "PASS (DERMAL FIBROBLASTS SPARED)",
+        "selectivity": "NOT MEASURED (DERMAL FIBROBLASTS SPARED)",
         "diffusion_dm": "0.032 cm²/s",
         "chemotactic_drift": "[0.032, 0.019, 0.002]",
         "tissue_stress": "0.0812 kPa",
@@ -275,7 +275,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 4.50e-07,
         "teratoma_passed": True,
         "dvr_score": 5.80,
-        "selectivity": "PASS (SPIRAL GANGLION NEURONS SPARED)",
+        "selectivity": "NOT MEASURED (SPIRAL GANGLION NEURONS SPARED)",
         "diffusion_dm": "0.018 cm²/s",
         "chemotactic_drift": "[0.018, 0.009, 0.001]",
         "tissue_stress": "0.1411 kPa",
@@ -318,7 +318,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 4.12e-06,
         "teratoma_passed": True,
         "dvr_score": 4.55,
-        "selectivity": "PASS (SUBCHONDRAL BONE COMPLIANT)",
+        "selectivity": "NOT MEASURED (SUBCHONDRAL BONE COMPLIANT)",
         "diffusion_dm": "0.008 cm²/s",
         "chemotactic_drift": "[0.040, 0.025, 0.004]",
         "tissue_stress": "1.1321 kPa",
@@ -360,7 +360,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 4.12e-06,
         "teratoma_passed": True,
         "dvr_score": 5.12,
-        "selectivity": "PASS (MICROVASCULAR ENDOTHELIUM SPARED)",
+        "selectivity": "NOT MEASURED (MICROVASCULAR ENDOTHELIUM SPARED)",
         "diffusion_dm": "0.035 cm²/s",
         "chemotactic_drift": "[0.030, 0.014, 0.002]",
         "tissue_stress": "0.3623 kPa",
@@ -402,7 +402,7 @@ DOSSIER_DATA = {
         "teratoma_hazard": 1.92e-06,
         "teratoma_passed": True,
         "dvr_score": 5.45,
-        "selectivity": "PASS (SPINAL GLIAL MATRIX INTACT)",
+        "selectivity": "NOT MEASURED (SPINAL GLIAL MATRIX INTACT)",
         "diffusion_dm": "0.016 cm²/s",
         "chemotactic_drift": "[0.022, 0.011, 0.003]",
         "tissue_stress": "0.1980 kPa",

@@ -53,6 +53,7 @@ def generate_lineage_docx(data: dict, lineage_id: str, scope: str = "full") -> i
 
         # Page 1: Abstract & Credentials
         doc.add_heading("EXECUTIVE ABSTRACT & CREDENTIALS", level=1)
+        doc.add_paragraph("ILLUSTRATIVE DOSSIER: the numeric values below are model-specification placeholders. No simulation, assay, or benchmark was run to produce them. Not for clinical, regulatory, or investment decisions.").runs[0].bold = True
         p_abs = doc.add_paragraph()
         p_abs.add_run("Target Indication: ").bold = True
         p_abs.add_run(f"{data.get('indication', 'N/A')}\n")
@@ -135,7 +136,7 @@ def generate_lineage_docx(data: dict, lineage_id: str, scope: str = "full") -> i
         # Section 5
         doc.add_heading("5. REGULATORY COMPLIANCE & TERATOMA HAZARD MARGINS", level=1)
         doc.add_heading("5.1 FDA CBER Teratoma Hazard Gate", level=2)
-        doc.add_paragraph(f"Accession ID: {data.get('sample_id', 'SAMPLE_2026')}\nFDA Teratoma Hazard S_teratoma: {data.get('teratoma_hazard', '1.92e-06')} [PASS (≤1.00e-04)]")
+        doc.add_paragraph(f"Accession ID: {data.get('sample_id', 'SAMPLE_2026')}\nFDA Teratoma Hazard S_teratoma: {data.get('teratoma_hazard', '1.92e-06')} [illustrative input; not measured]")
 
         doc.add_heading("5.2 Differential Vulnerability Ratio (DVR)", level=2)
         doc.add_paragraph(f"Differential Vulnerability Ratio DVR: {data.get('dvr_score', '2.99')} (PASS: High stem cell selectivity).")
@@ -228,11 +229,11 @@ def generate_lineage_docx(data: dict, lineage_id: str, scope: str = "full") -> i
         p4.add_run("Accession ID: ").bold = True
         p4.add_run(f"{data.get('sample_id', 'LINEAGE_CELL_OPC_SCI_2026')}\n")
         p4.add_run("FDA CBER Safety Gate: ").bold = True
-        p4.add_run(f"{data.get('teratoma_hazard', '1.92e-06')} [PASS (≤1.00e-04)]\n")
+        p4.add_run(f"{data.get('teratoma_hazard', '1.92e-06')} [illustrative input; not measured]\n")
         p4.add_run("Stem Cell Selectivity: ").bold = True
         p4.add_run(f"{data.get('selectivity', 'PASS (SPINAL GLIAL MATRIX INTACT)')}\n\n")
         p4.add_run("Commercial Clearance: ").bold = True
-        p4.add_run("ESMFold / Evo2 / AlphaGenome Verified ( amjad@noorgenx.com )")
+        p4.add_run("ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed) ( amjad@noorgenx.com )")
 
     # Output to Memory Buffer
     target_stream = io.BytesIO()

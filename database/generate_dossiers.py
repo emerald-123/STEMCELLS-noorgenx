@@ -65,7 +65,7 @@ html_content = """<!DOCTYPE html>
     <td>
       • GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]<br>
       • DepMap MOLM-13 & MV4-11 Dependency Score (-1.42) [E3]<br>
-      • Evo2 Genomic Escape Fitness Score (0.88) [E3]
+      • Evo2 escape-fitness score 0.88: placeholder, no model run [unsupported]
     </td>
     <td>
       • Elevated expression in normal CD34+ cord blood (HCA reference) [E1]
@@ -74,7 +74,7 @@ html_content = """<!DOCTYPE html>
 </table>
 
 <div class="footer">
-  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)<br>
+  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br>
   Timestamp: 2026-10-06T07:15:00Z
 </div>
 </body>

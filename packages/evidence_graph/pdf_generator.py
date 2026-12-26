@@ -271,13 +271,14 @@ class DynamicPDFDossierGenerator:
 
         story.append(Paragraph(d_info.get("title", f"CELLNOOR: {paper_id.upper()} TARGET DOSSIER"), title_style))
         story.append(Spacer(1, 6))
+        story.append(Paragraph("<b>ILLUSTRATIVE DOSSIER: the numeric values below are model-specification placeholders. No simulation, assay, or benchmark was run to produce them. Not for clinical, regulatory, or investment decisions.</b>", ParagraphStyle('IllusBanner', parent=body_style, fontName='Helvetica-Bold', fontSize=8, textColor=colors.HexColor("#B91C1C"), spaceAfter=6)))
 
         meta_cover = (
             f"<b>Target Indication:</b> {d_info.get('indication', 'N/A')}<br/>"
             f"<b>Addressable Market:</b> {d_info.get('market', 'N/A')}<br/>"
             f"<b>Operating Entity:</b> Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)<br/>"
             f"<b>Ecosystem Suite:</b> NoorGenX Platform Suite (amjad@noorgenx.com)<br/>"
-            f"<b>License Clearance:</b> ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)"
+            f"<b>License Clearance:</b> ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)"
         )
         story.append(Paragraph(meta_cover, body_style))
         story.append(Spacer(1, 10))
@@ -612,7 +613,7 @@ class DynamicPDFDossierGenerator:
             "<b>SHA-256 Model Hash:</b> <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><br/>"
             "<b>Dataset Checksum:</b> <code>7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730</code><br/>"
             "<b>Operator Identity:</b> <code>amjad@noorgenx.com</code><br/>"
-            "<b>Commercial Clearances:</b> ESMFold v2.0, Evo2-7B, AlphaGenome v1.4 (COMMERCIAL CLEARANCE VERIFIED)<br/>"
+            "<b>Model licences:</b> ESMFold v2.0, Evo2-7B, AlphaGenome v1.4 (licence terms not independently reviewed)<br/>"
             "<b>Institutional Entity:</b> Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)"
         )
         story.append(Paragraph(hash_text, code_style))
@@ -637,7 +638,7 @@ class DynamicPDFDossierGenerator:
         lineage_stamp = d_info.get("title_short", d_info.get("id", paper_id)).upper()
         footer_text = (
             f"Lineage: <b>{lineage_stamp}</b> &nbsp;|&nbsp; Accession: <b>{sample_id}</b> &nbsp;|&nbsp; Operator: <b>amjad@noorgenx.com</b><br/>"
-            f"License Clearance: <b>ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)</b> &nbsp;|&nbsp; Generated: <b>{time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}</b>"
+            f"License Clearance: <b>ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)</b> &nbsp;|&nbsp; Generated: <b>{time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}</b>"
         )
         story.append(Paragraph(footer_text, code_style))
 
@@ -706,7 +707,7 @@ class DynamicPDFDossierGenerator:
         supporting_evidence = d_info.get("supporting_evidence", [
             "GSE228325 Menin-inhibitor scATAC-seq, 2 samples (PMID 37055414) [E1]",
             "DepMap MOLM-13 & MV4-11 Knockout (-1.42) [E3]",
-            "Evo2 Escape Fitness Score (0.88) [E3]"
+            "Evo2 escape-fitness score 0.88: placeholder constant, no Evo2 model was run [unsupported]"
         ])
         contradicting_evidence = d_info.get("contradicting_evidence", [
             "Elevated expression in normal reference tissue [E1]"
@@ -814,6 +815,7 @@ class DynamicPDFDossierGenerator:
 
         story.append(Paragraph(f"CELLNOOR: {dossier_title}", title_style))
         story.append(Paragraph("Executive Investment & Clinical Research Dossier", subtitle_style))
+        story.append(Paragraph("<b>ILLUSTRATIVE DOSSIER: the numeric values below are model-specification placeholders. No simulation, assay, or benchmark was run to produce them. Not for clinical, regulatory, or investment decisions.</b>", ParagraphStyle('IllusBanner2', parent=subtitle_style, textColor=colors.HexColor("#B91C1C"), fontSize=8)))
         story.append(Paragraph("Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7) | Ecosystem: NoorGenX Platform Suite", subtitle_style))
         story.append(Paragraph('"No cancer left behind. Every patient has a cure."', motto_style))
         story.append(HRFlowable(width="100%", thickness=2, color=colors.HexColor("#10B981"), spaceAfter=8))
@@ -984,7 +986,7 @@ class DynamicPDFDossierGenerator:
         lineage_stamp = d_info.get("id", paper_id).upper()
         footer_text = (
             f"Lineage: <b>{lineage_stamp}</b> | Accession: {sample_id} | Operator: amjad@noorgenx.com<br/>"
-            f"License Clearance: ESMFold / Evo2 / AlphaGenome (COMMERCIAL CLEARANCE VERIFIED)<br/>"
+            f"License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br/>"
             f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}"
         )
         story.append(Paragraph(footer_text, code_style))
