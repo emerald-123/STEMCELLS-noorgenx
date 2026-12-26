@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Database,
   GitBranch,
@@ -34,6 +34,14 @@ export default function CockpitLayout() {
   const [activeNav, setActiveNav] = useState<string>('virtual_lab');
   const [simData, setSimData] = useState<any>(null);
   const [twinConfig, setTwinConfig] = useState<any>(null);
+
+  // A Stripe/PayPal return lands on /?unlocked=<paper>&...; open the white paper
+  // view so it can send the payment reference to the server for verification.
+  useEffect(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('unlocked')) {
+      setActiveTab('paper');
+    }
+  }, []);
 
   const handleIngestComplete = (simResult: any, config: any) => {
     if (simResult) setSimData(simResult);
