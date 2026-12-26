@@ -53,7 +53,7 @@ async def export_dossier(
         txt_content = f"""
 ================================================================================
 [ NOORGENX™ PLATFORM SUITE - {data['category'].upper()} DOSSIER ]
-Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7) | amjad@noorgenx.com
+Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7) 
 ================================================================================
 
 TITLE: {data['title']}
@@ -79,7 +79,7 @@ CONTRADICTING EVIDENCE:
 WEAKEST LINK: {data['weakest_link']}
 
 ================================================================================
-Generated via CellNoor Platform Suite | Horizon Commerce LLC (amjad@noorgenx.com)
+Generated via CellNoor Platform Suite | Horizon Commerce LLC
 ================================================================================
         """.strip()
         return Response(

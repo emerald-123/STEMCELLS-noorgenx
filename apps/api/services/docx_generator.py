@@ -177,7 +177,7 @@ def generate_lineage_docx(data: dict, lineage_id: str, scope: str = "full") -> i
         doc.add_paragraph("r_stem = 0.048 day⁻¹, k_diff = 0.125 day⁻¹, d_matrix = 0.012 day⁻¹.")
 
         doc.add_heading("7.3 Cryptographic Hashes & Provenance", level=2)
-        doc.add_paragraph("SHA-256 Model Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nOperator: amjad@noorgenx.com")
+        doc.add_paragraph("SHA-256 Model Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nOperator: CellNoor Platform")
 
         doc.add_heading("7.4 Academic References", level=2)
         doc.add_paragraph("1. Fiskus W, et al. Nature Medicine 2024.\n2. Issa GC, et al. N Engl J Med 2023.\n3. Zheng G, et al. Cell Stem Cell 2023.")
@@ -233,7 +233,7 @@ def generate_lineage_docx(data: dict, lineage_id: str, scope: str = "full") -> i
         p4.add_run("Stem Cell Selectivity: ").bold = True
         p4.add_run(f"{data.get('selectivity', 'PASS (SPINAL GLIAL MATRIX INTACT)')}\n\n")
         p4.add_run("Commercial Clearance: ").bold = True
-        p4.add_run("ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed) ( amjad@noorgenx.com )")
+        p4.add_run("ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)")
 
     # Output to Memory Buffer
     target_stream = io.BytesIO()

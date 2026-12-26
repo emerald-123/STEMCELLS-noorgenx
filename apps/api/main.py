@@ -104,8 +104,7 @@ def health_check():
         "system": "CellNoor v2.0 (AML Flagship)",
         "entity": "Horizon Commerce LLC (UEI: NY9AHGK2BBZ7)",
         "motto": "No cancer left behind. Every patient has a cure.",
-        "anti_simulation_mode": "ACTIVE (Evidence audited)",
-        "cloud_run_proxy": core_sdk.get_cloud_run_headers()
+        "anti_simulation_mode": "ACTIVE (Evidence audited)"
     }
 
 @app.post("/api/v1/twin/simulate-aml-escape", response_model=SimulationResponse)

@@ -277,7 +277,7 @@ class DynamicPDFDossierGenerator:
             f"<b>Target Indication:</b> {d_info.get('indication', 'N/A')}<br/>"
             f"<b>Addressable Market:</b> {d_info.get('market', 'N/A')}<br/>"
             f"<b>Operating Entity:</b> Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)<br/>"
-            f"<b>Ecosystem Suite:</b> NoorGenX Platform Suite (amjad@noorgenx.com)<br/>"
+            f"<b>Ecosystem Suite:</b> NoorGenX Platform Suite<br/>"
             f"<b>License Clearance:</b> ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)"
         )
         story.append(Paragraph(meta_cover, body_style))
@@ -349,7 +349,7 @@ class DynamicPDFDossierGenerator:
             f"<b>Confidence Classification:</b> <font color='#0284C7'><b>{d_info.get('confidence', 'E3_STRONG_COMPUTATIONAL')}</b></font><br/>"
             f"<b>Sample Accession ID:</b> {sample_id}<br/>"
             f"<b>Dossier Category:</b> {d_info.get('category', 'CLINICAL DOSSIER')}<br/>"
-            f"<b>Licensing Unit:</b> Horizon Commerce LLC (amjad@noorgenx.com)"
+            f"<b>Licensing Unit:</b> Horizon Commerce LLC"
         )
         tpp_table = Table([[Paragraph(tpp_text, body_style)]], colWidths=[7.2 * inch])
         tpp_table.setStyle(TableStyle([
@@ -612,7 +612,7 @@ class DynamicPDFDossierGenerator:
         hash_text = (
             "<b>SHA-256 Model Hash:</b> <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><br/>"
             "<b>Dataset Checksum:</b> <code>7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730</code><br/>"
-            "<b>Operator Identity:</b> <code>amjad@noorgenx.com</code><br/>"
+            "<b>Operator Identity:</b> <code>CellNoor Platform</code><br/>"
             "<b>Model licences:</b> ESMFold v2.0, Evo2-7B, AlphaGenome v1.4 (licence terms not independently reviewed)<br/>"
             "<b>Institutional Entity:</b> Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)"
         )
@@ -637,7 +637,7 @@ class DynamicPDFDossierGenerator:
         story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceAfter=4))
         lineage_stamp = d_info.get("title_short", d_info.get("id", paper_id)).upper()
         footer_text = (
-            f"Lineage: <b>{lineage_stamp}</b> &nbsp;|&nbsp; Accession: <b>{sample_id}</b> &nbsp;|&nbsp; Operator: <b>amjad@noorgenx.com</b><br/>"
+            f"Lineage: <b>{lineage_stamp}</b> &nbsp;|&nbsp; Accession: <b>{sample_id}</b> &nbsp;|&nbsp; Operator: <b>CellNoor Platform</b><br/>"
             f"License Clearance: <b>ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)</b> &nbsp;|&nbsp; Generated: <b>{time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}</b>"
         )
         story.append(Paragraph(footer_text, code_style))
@@ -985,7 +985,7 @@ class DynamicPDFDossierGenerator:
         story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceAfter=4))
         lineage_stamp = d_info.get("id", paper_id).upper()
         footer_text = (
-            f"Lineage: <b>{lineage_stamp}</b> | Accession: {sample_id} | Operator: amjad@noorgenx.com<br/>"
+            f"Lineage: <b>{lineage_stamp}</b> | Accession: {sample_id} | Operator: CellNoor Platform<br/>"
             f"License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br/>"
             f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}"
         )

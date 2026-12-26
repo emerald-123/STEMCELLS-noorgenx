@@ -203,7 +203,7 @@ export default function WhitePaperView({ activeLineage, onSelectLineage }: White
     const txtContent = `
 ================================================================================
 [ NOORGENX™ PLATFORM SUITE - OFFICIAL AUDITED CLINICAL DOSSIER ]
-Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7) | amjad@noorgenx.com
+Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)
 ================================================================================
 
 1. EXECUTIVE SUMMARY & ROI
@@ -258,7 +258,7 @@ ${paper.evidenceGraph.contradicting.map((c) => `- ${c}`).join('\n')}
 Weakest Link: ${paper.evidenceGraph.weakestLink}
 
 ================================================================================
-Generated via CellNoor Platform Suite | Horizon Commerce LLC (amjad@noorgenx.com)
+Generated via CellNoor Platform Suite | Horizon Commerce LLC
 ================================================================================
     `.trim();
 

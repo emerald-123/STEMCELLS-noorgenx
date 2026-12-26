@@ -98,7 +98,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
 </table>
 
 <div class="footer">
-  Git Commit: 9f81a7b | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: amjad@noorgenx.com | License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br>
+  Git Commit: unversioned | Accession: GSE228325 (scATAC-seq, 2 samples) | Operator: CellNoor Platform | License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)<br>
   Timestamp: ${new Date().toISOString()}
 </div>
 </body>
@@ -175,7 +175,7 @@ export default function NoorLightPanel({ simData }: NoorLightPanelProps) {
     const reportContent = `================================================================================
 CELLNOOR (v1.0 AML FLAGSHIP) — EXECUTIVE INVESTMENT & CLINICAL DOSSIER
 Operating Entity: Horizon Commerce LLC (Lorton, VA; UEI: NY9AHGK2BBZ7)
-Ecosystem: NoorGenX Platform Suite (amjad@noorgenx.com)
+Ecosystem: NoorGenX Platform Suite
 Scientific Motto: "No cancer left behind. Every patient has a cure."
 Target Indication: Menin-Inhibitor Resistance in NPM1/KMT2A-Driven AML
 ================================================================================
@@ -213,7 +213,7 @@ Target Indication: Menin-Inhibitor Resistance in NPM1/KMT2A-Driven AML
 - Contradicting Evidence: CD34+ cord blood expression reference [E1]
 
 6. PROVENANCE & COMPLIANCE CHECKSUM
-Git Commit: 9f81a7b | Accession: GSE228325 | Operator: amjad@noorgenx.com
+Git Commit: unversioned | Accession: GSE228325 | Operator: CellNoor Platform
 License Clearance: ESMFold / Evo2 / AlphaGenome (licence terms not independently reviewed)
 Timestamp: ${new Date().toISOString()}
 ================================================================================

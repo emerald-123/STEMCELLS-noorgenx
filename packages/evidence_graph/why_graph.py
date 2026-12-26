@@ -1,3 +1,4 @@
+import os
 import hashlib
 import time
 from typing import List, Dict, Any, Optional
@@ -13,9 +14,9 @@ class EvidenceGraphEngine:
         self,
         dataset_accession: str = "GSE228325",
         model_name: str = "CellNoor-CMR-DT",
-        operator_id: str = "amjad@noorgenx.com"
+        operator_id: str = "cellnoor-platform"
     ) -> ProvenanceRecord:
-        git_commit = "9f81a7b"
+        git_commit = os.environ.get("GIT_COMMIT", "unversioned")
         raw_bytes = f"{git_commit}:{dataset_accession}:{model_name}:{time.time()}".encode("utf-8")
         checksum = hashlib.sha256(raw_bytes).hexdigest()[:16]
 
